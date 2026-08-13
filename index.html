@@ -1,0 +1,1643 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="성인 실무자를 위한 AI 기초·에이전트·바이브코딩 실습 교안">
+  <title>대화에서 위임으로 — AI 에이전트·바이브코딩 실습 교안</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=4.2.0">
+  <script src="app.js?v=4.2.0" defer></script>
+</head>
+<body class="design-refined">
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="교안 홈">
+        <div class="association-logo-frame">
+          <img class="association-logo" src="assets/korea-gpt-association-logo-transparent.png" alt="한국GPT협회">
+        </div>
+        <div class="brand-course">
+          <strong>AI AGENT · VIBE CODING</strong>
+          <span>성인 실무자 실습과정 · AI 기초부터 바이브코딩까지</span>
+        </div>
+      </div>
+      <div class="top-actions" aria-label="교안 보기 설정">
+        <button class="ui-button active" type="button" data-mode="all">전체 교안</button>
+        <button class="ui-button" type="button" data-mode="lab">실습만</button>
+        <button class="ui-button" type="button" data-print>인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <nav class="side-nav" aria-label="교안 목차">
+      <div class="side-label">Course</div>
+      <a href="#cover"><b>00</b><span>과정 표지</span></a>
+      <a href="#overview"><b>개요</b><span>오늘 만들 결과</span></a>
+      <div class="side-label">Modules</div>
+      <a href="#m1"><b>M1</b><span>사실을 지키는 법</span></a>
+      <a href="#m2"><b>M2</b><span>오리지널 소스와 프롬프트</span></a>
+      <a href="#m3"><b>M3</b><span>HTML과 이미지</span></a>
+      <a href="#m4"><b>M4</b><span>내 폴더 맡기기</span></a>
+      <a href="#m5"><b>M5</b><span>주간보고 자동화</span></a>
+      <a href="#m6"><b>M6</b><span>개인 서비스 만들기</span></a>
+      <a href="#m7"><b>M7</b><span>검증하고 공유하기</span></a>
+      <div class="stage-mini" aria-label="학습 여정">
+        <span>대화</span><span>표현</span><span>위임</span><span>제품화</span>
+      </div>
+    </nav>
+
+    <main id="main">
+      <section class="hero" id="cover">
+        <img class="hero-media" src="assets/higgsfield-course-hero-refined.png" alt="대화와 문서에서 구조화된 프롬프트, 프로젝트 폴더, 웹 결과물과 검증으로 이어지는 실무자의 AI 작업 흐름" data-fallback>
+        <div class="hero-inner">
+          <p class="eyebrow">성인 실무자를 위한 단계별 실습 교안</p>
+          <h1>대화에서 위임으로<em>바이브코딩까지</em></h1>
+          <p class="hero-copy">그럴듯한 답을 받는 법이 아니라, 나의 이야기와 업무 자료를 AI가 사용할 수 있는 형태로 정리하고 실제 결과물로 완성하는 과정입니다.</p>
+          <div class="hero-footer" aria-label="과정 네 단계">
+            <div class="journey-step"><strong>01. 이해</strong>AI의 생성 방식과 사람의 확인 범위를 안다</div>
+            <div class="journey-step"><strong>02. 표현</strong>질문으로 나의 원소스를 만들고 변환한다</div>
+            <div class="journey-step"><strong>03. 위임</strong>폴더와 자료를 에이전트에 맡긴다</div>
+            <div class="journey-step"><strong>04. 제품화</strong>검증하고 버전과 URL을 남긴다</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-white" id="overview">
+        <div class="content-wrap">
+          <p class="section-kicker">Today’s Route</p>
+          <h2>일곱 단계에서 남길 결과</h2>
+          <p class="section-lead">먼저 AI를 사용할 기준을 세우고, 나의 원소스에서 시작해 프롬프트·콘텐츠·업무 결과·서비스로 확장합니다. 실습 자료는 한 종류를 억지로 이어 쓰지 않습니다. M2의 <strong>개인 원소스</strong>, M3의 <strong>마케팅 공통 샘플</strong>, M4·M5의 <strong>교육 운영 공통 샘플</strong>을 목적에 맞게 구분하고, M6에서 다시 개인 원소스로 돌아옵니다.</p>
+          <div class="route-map" aria-label="과정 네 단계와 연결 모듈">
+            <article><span>PHASE 01</span><strong>이해</strong><p>M1 · AI의 생성 방식과 확인 범위를 판단합니다.</p></article>
+            <article><span>PHASE 02</span><strong>개인 원소스와 표현</strong><p>M2 · 나의 원소스를 만들고, M3 · 별도의 마케팅 공통 샘플로 이미지와 HTML의 차이를 확인합니다.</p></article>
+            <article><span>PHASE 03</span><strong>공통 업무 프로젝트</strong><p>M4·M5 · 새 교육 운영 샘플 폴더를 열어 로컬 에이전트와 반복 업무 자동화를 연습합니다.</p></article>
+            <article><span>PHASE 04</span><strong>개인 서비스와 공유</strong><p>M6 · 개인 원소스 또는 가상 복귀 자료로 포트폴리오를 만들고, M7 · 증거를 남겨 공유합니다.</p></article>
+          </div>
+          <div class="key-message concept-block">본 흐름을 완주하는 산출물은 <u>필수 결과</u>입니다.<small>긴 PDF 전체 변환과 Python 반복 도구는 핵심 개념을 확인한 뒤 이어서 수행하는 확장 실습이며, 완료하지 않아도 다음 모듈로 이동할 수 있습니다.</small></div>
+          <div class="schedule-table-wrap">
+            <table>
+              <thead><tr><th>순서</th><th>주제</th><th>배우는 것</th><th>완성 결과</th></tr></thead>
+              <tbody>
+                <tr><td>01</td><td>M1. AI를 이해하는 네 가지 기준</td><td>확률적 생성 · 할루시네이션 · 오류 대응 · 입력 보완과 보안</td><td>안전한 AI 사용 원칙</td></tr>
+                <tr><td>02</td><td>M2. 오리지널 소스를 활용한 프롬프트 엔지니어링</td><td>질문 입력 · 자료 첨부 · 프롬프트 3요소 · 프로필 이미지 · Markdown 구조 · 메타프롬프팅</td><td><strong>필수</strong> <code>career-source.md</code>, 마스터 프롬프트<br><strong>확장</strong> 긴 PDF 전체 Markdown</td></tr>
+                <tr><td>03</td><td>M3. 같은 자료, 다른 결과 형식</td><td>비트맵 · HTML/SVG · 첨부자료 역할 · Claude Design</td><td><code>campaign-card.png</code>, <code>performance-profile.html</code></td></tr>
+                <tr><td>04</td><td>M4. 내 폴더를 맡기는 에이전트</td><td>웹과 로컬의 선택 · 작업공간 · 지속 지침 · 권한</td><td><code>PROJECT_MAP.md</code>, <code>AGENTS.md</code>, <code>WORKLOG.md</code></td></tr>
+                <tr><td>05</td><td>M5. 사무 파일에서 반복 자동화</td><td>DOCX·XLSX·PPTX·PDF · 정본 · 출처 · 실행 도구</td><td><strong>필수</strong> <code>weekly-operations-brief.html</code><br><strong>확장</strong> <code>update_weekly_report.py</code></td></tr>
+                <tr><td>06</td><td>M6. 내 원소스를 개인 서비스로</td><td>프론트엔드 · 백엔드 판단 · 정적 포트폴리오</td><td><code>10_working/PROJECT_BRIEF.md</code>, <code>portfolio/</code></td></tr>
+                <tr><td>07</td><td>M7. 검증하고 공유하기</td><td>사실 · 기능 · 화면 · 공개 범위 · 버전 · 배포</td><td><code>QA_REPORT.md</code>, URL 또는 검증된 ZIP</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- M1 -->
+      <section class="module" id="m1">
+        <div class="content-wrap">
+          <header class="module-head">
+            <div class="module-number">M1</div>
+            <div>
+              <span class="module-phase">PHASE 01 · 이해</span>
+              <p class="module-kicker">AI Basics</p>
+              <h2 class="module-title">AI를 사용할 때 먼저 알아야 할 네 가지</h2>
+              <div class="module-meta"><span class="tag">확률적 생성</span><span class="tag">할루시네이션</span><span class="tag">오류 대응</span><span class="tag">입력 보완</span></div>
+            </div>
+          </header>
+
+          <p class="module-bridge"><strong>AI는 정답을 보관했다가 꺼내는 검색창이 아닙니다.</strong> 주어진 문맥을 바탕으로 다음에 올 내용을 생성합니다. 이 작동 방식을 알면 결과를 어디까지 믿고 무엇을 확인해야 하는지 판단할 수 있습니다.</p>
+
+          <div class="m1-concept-sequence concept-block">
+            <article class="m1-concept-panel m1-probability" aria-labelledby="m1-probability-title">
+              <header class="m1-concept-head">
+                <div class="m1-concept-index"><span>CONCEPT</span><strong>01</strong></div>
+                <div><p>AI가 답을 만드는 방식</p><h3 id="m1-probability-title">확률적 생성 · 정답을 꺼내는 것이 아니라 다음 말을 고릅니다</h3><span>같은 질문에도 문장의 표현·순서·강조점이 달라질 수 있습니다.</span></div>
+              </header>
+              <figure class="m1-concept-visual">
+                <img src="assets/m1-probabilistic-generation-reference.png" alt="같은 자기소개 요청에도 AI가 서로 다른 문장 흐름을 만드는 예시와 다음 말을 확률로 고른다는 설명" data-fallback>
+              </figure>
+              <div class="m1-concept-explanation">
+                <div class="m1-concept-copy"><h4>왜 표현이 달라질까요?</h4><p>AI는 완성된 정답을 보관했다가 꺼내지 않습니다. 지금까지 입력된 문맥과 학습한 언어 패턴을 바탕으로 <strong>다음에 이어질 가능성이 높은 말</strong>을 차례로 선택합니다. 그래서 같은 요청을 다시 보내도 어휘·문장 순서·강조점이 달라집니다. 여기서는 <strong>생성 결과의 변동성</strong>을 이해하고, 내용이 사실인지의 문제는 다음 할루시네이션 개념에서 구분해 확인합니다.</p></div>
+                <aside class="m1-concept-rule"><span>사용 기준</span><strong>첫 답을 정답으로 고정하지 않습니다.</strong><p>내가 확인한 자료를 주고, 목적과 원하는 형식을 분명히 해 생성 범위를 좁힙니다.</p></aside>
+              </div>
+            </article>
+
+            <article class="m1-concept-panel m1-hallucination" aria-labelledby="m1-hallucination-title">
+              <header class="m1-concept-head">
+                <div class="m1-concept-index"><span>CONCEPT</span><strong>02</strong></div>
+                <div><p>자연스러운 문장과 사실은 다릅니다</p><h3 id="m1-hallucination-title">할루시네이션 · 근거가 없어도 그럴듯하게 말할 수 있습니다</h3><span>문장이 매끄럽고 확신에 차 보여도 사실이라는 보장은 없습니다.</span></div>
+              </header>
+              <figure class="m1-concept-visual">
+                <img src="assets/m1-hallucination-diagram.png" alt="근거 문서에 연결된 확인된 사실과 출처가 끊긴 그럴듯한 오류를 두 개의 스마트폰 화면으로 비교한 도식" data-fallback>
+              </figure>
+              <div class="m1-concept-explanation">
+                <div class="m1-concept-copy"><h4>무엇을 확인해야 할까요?</h4><p>AI는 빈칸이 있으면 멈추기보다 자연스러운 내용으로 채우려는 경향이 있습니다. 이때 자료에 없는 경력, 존재하지 않는 출처, 잘못 연결한 수치가 생길 수 있습니다. 특히 <strong>이름·경력·날짜·성과·인용</strong>은 원소스나 원문과 직접 대조해야 합니다.</p></div>
+                <aside class="m1-concept-rule"><span>확인 기준</span><strong>주장 옆에 근거가 있는지 봅니다.</strong><p>확인할 수 없는 내용은 지우거나 <code>[확인 필요]</code>로 남기고 AI가 임의로 채우지 못하게 지시합니다.</p></aside>
+              </div>
+            </article>
+
+            <article class="m1-concept-panel m1-error-response" aria-labelledby="m1-error-title">
+              <header class="m1-concept-head">
+                <div class="m1-concept-index"><span>CONCEPT</span><strong>03</strong></div>
+                <div><p>처음부터 다시 만들지 않는 수정법</p><h3 id="m1-error-title">오류 대응 · 틀린 곳은 좁히고 맞는 부분은 지킵니다</h3><span>오류를 구체적으로 설명할수록 수정 범위가 안정됩니다.</span></div>
+              </header>
+              <figure class="m1-concept-visual">
+                <img src="assets/m1-error-response-diagram.png" alt="문서의 오류 위치를 찾고 발생 조건과 유지할 부분, 확인 방법을 거쳐 필요한 부분만 수정하는 흐름 도식" data-fallback>
+              </figure>
+              <div class="m1-concept-explanation">
+                <div class="m1-concept-copy"><h4>“다시 해줘”보다 무엇이 나을까요?</h4><p>결과 전체를 다시 생성하면 이미 맞았던 내용까지 달라집니다. 먼저 <strong>오류가 있는 위치</strong>를 짚고, 어떤 조건에서 문제가 생겼는지 설명한 뒤, 그대로 유지할 부분과 수정 후 확인 방법을 함께 전달합니다.</p></div>
+                <aside class="m1-concept-rule"><span>전달 순서</span><strong>오류 위치 → 발생 조건 → 유지할 부분 → 확인 방법</strong><p>예: “경력 연도만 원소스와 다릅니다. 나머지 구성은 유지하고 2022년으로 고친 뒤 원문과 대조해 주세요.”</p></aside>
+              </div>
+            </article>
+
+            <article class="m1-concept-panel m1-input-supplement" aria-labelledby="m1-input-title">
+              <header class="m1-concept-head">
+                <div class="m1-concept-index"><span>CONCEPT</span><strong>04</strong></div>
+                <div><p>결과를 바꾸는 가장 현실적인 방법</p><h3 id="m1-input-title">입력 보완 · 답을 탓하기 전에 빠진 재료를 채웁니다</h3><span>막연한 요청에 목적·자료·형식을 더하면 결과가 구체적으로 바뀝니다.</span></div>
+              </header>
+              <figure class="m1-concept-visual">
+                <img src="assets/m1-input-supplement-diagram.png" alt="막연한 요청으로 얻은 흐릿한 결과와 목적, 자료, 형식을 보완해 얻은 구체적인 결과를 비교한 도식" data-fallback>
+              </figure>
+              <div class="m1-concept-explanation">
+                <div class="m1-concept-copy"><h4>무엇을 더 주어야 할까요?</h4><p>원하는 결과가 나오지 않을 때 표현만 바꿔 여러 번 요청하기보다, AI가 판단하는 데 필요한 정보가 빠졌는지 봅니다. <strong>왜 만드는지, 누구에게 보여줄지, 어떤 사실을 쓸지, 어떤 모양으로 받을지</strong>를 보완하면 결과의 방향과 품질을 함께 높일 수 있습니다.</p></div>
+                <aside class="m1-concept-rule"><span>입력 기준</span><strong>목적 + 자료 + 형식을 먼저 채웁니다.</strong><p>단, 비밀번호·API 키·주민등록번호·고객 명단·사내 기밀은 넣지 않고 작업에 필요한 최소 정보만 사용합니다.</p></aside>
+              </div>
+            </article>
+          </div>
+
+          <div class="explain-strip concept-block">
+            <div><span>입력</span><strong>확인된 자료</strong><p>내가 알고 있는 사실과 목적을 제공</p></div>
+            <i aria-hidden="true">→</i>
+            <div><span>생성</span><strong>AI의 제안</strong><p>문장·구조·표현을 빠르게 구성</p></div>
+            <i aria-hidden="true">→</i>
+            <div><span>판단</span><strong>사람의 확인</strong><p>사실·범위·공개 여부를 최종 결정</p></div>
+          </div>
+
+          <div class="key-message concept-block">AI에게 맡길 것은 <u>구성과 표현</u>, 내가 책임질 것은 <u>사실과 공개 범위</u>다.<small>다음 단계에서는 이 원칙에 따라 ‘나에 대한 확인된 자료’를 직접 만듭니다.</small></div>
+
+        </div>
+      </section>
+
+      <!-- M2 -->
+      <section class="module" id="m2">
+        <div class="content-wrap">
+          <header class="module-head">
+            <div class="module-number">M2</div>
+            <div>
+              <span class="module-phase">PHASE 02 · 표현</span>
+              <p class="module-kicker">Source &amp; Prompting</p>
+              <h2 class="module-title">오리지널 소스를 활용한 프롬프트 엔지니어링</h2>
+              <div class="module-meta"><span class="tag">직접 입력</span><span class="tag">자료 첨부</span><span class="tag">프롬프트 3요소</span><span class="tag">Markdown</span><span class="tag">메타프롬프팅</span><span class="tag output">필수 · career-source.md + 마스터 프롬프트</span><span class="tag warning">확장 · 긴 PDF 전체 변환</span></div>
+            </div>
+          </header>
+
+          <p class="module-bridge"><strong>M1에서 사실을 지키는 규칙을 세웠습니다.</strong> 이제 AI가 나를 상상하게 두지 않고, 내가 답한 내용과 내가 고른 자료로 프로필의 정본을 만듭니다.</p>
+
+          <div class="visual-panel concept-block">
+            <img src="assets/higgsfield-source-prompt.png" alt="한 사람의 경험과 자료가 원소스 문서로 모이고 여러 결과물용 프롬프트로 갈라지는 구조" data-fallback>
+            <div class="visual-copy"><span class="visual-label">ONE SOURCE · MANY OUTPUTS</span><h3>한 번 정리한 나의 이야기로<br>여러 결과를 만든다</h3><p>원소스는 사실을 보관하고, 프롬프트는 그 사실을 누구에게 어떤 모습으로 보여줄지 정합니다.</p></div>
+          </div>
+
+          <form class="source-builder" id="source-builder">
+            <div class="builder-intro">
+              <div>
+                <p class="section-kicker">Hands-on · Personal Source Builder</p>
+                <h3>“나는 어떤 사람인가?”를<br>빈 화면에서 시작하지 않습니다</h3>
+                <p>짧은 질문에 업무 언어로 답하고, 기존 이력·메모·프로젝트 자료를 더합니다. 완성된 원소스는 이 모듈의 프로필 이미지에 사용합니다. 다음 M3에서는 개인 정보 대신 모두에게 같은 교육용 샘플을 제공해 결과 형식의 차이에 집중합니다.</p>
+              </div>
+              <div class="source-progress" aria-live="polite">
+                <strong id="source-progress-label">0 / 8</strong>
+                <span>핵심 질문 작성</span>
+                <div class="source-progress-track" aria-hidden="true"><i id="source-progress-bar"></i></div>
+              </div>
+            </div>
+
+            <div class="builder-body">
+              <section class="builder-step" aria-labelledby="source-step-1">
+                <div class="step-label"><span>STEP 01</span><strong id="source-step-1">목적부터 정하기</strong></div>
+                <div class="builder-grid">
+                  <div class="field">
+                    <label for="source-name">프로필에 표시할 이름 <small>실명 공개가 부담되면 업무용 이름이나 이니셜도 됩니다.</small></label>
+                    <input id="source-name" name="displayName" type="text" placeholder="예: 김민지 / MJ Kim" required data-source-field>
+                  </div>
+                  <div class="field">
+                    <label for="source-purpose">이 프로필을 만드는 가장 중요한 목적 <small>여러 목적을 섞지 말고 이번 결과물의 1순위를 고릅니다.</small></label>
+                    <select id="source-purpose" name="profilePurpose" required data-source-field>
+                      <option value="">목적 선택</option>
+                      <option>이직·채용 지원</option>
+                      <option>외부 협업·프로젝트 제안</option>
+                      <option>사내 역할·성과 공유</option>
+                      <option>프리랜서·개인 서비스 소개</option>
+                      <option>학습 기록·개인 브랜딩</option>
+                    </select>
+                  </div>
+                  <div class="field field-wide">
+                    <label for="source-audience">누가 이 페이지를 보고 무엇을 알았으면 하나요? <small>독자와 기대 행동을 함께 씁니다.</small></label>
+                    <textarea id="source-audience" name="targetAudience" placeholder="예: 채용 담당자가 내가 복잡한 행정 자료를 정확하게 정리하고, 반복 보고를 줄이는 사람이라는 점을 알았으면 한다." required data-source-field></textarea>
+                  </div>
+                </div>
+              </section>
+
+              <section class="builder-step" aria-labelledby="source-step-2">
+                <div class="step-label"><span>STEP 02</span><strong id="source-step-2">나를 업무 언어로 설명하기</strong></div>
+                <div class="builder-grid">
+                  <div class="field">
+                    <label for="source-role">현재 맡은 일 또는 설명하고 싶은 역할 <small>직함보다 실제로 하는 일을 적습니다.</small></label>
+                    <input id="source-role" name="currentRole" type="text" placeholder="예: 교육 운영과 기관 보고를 담당하는 실무자" required data-source-field>
+                  </div>
+                  <div class="field">
+                    <label for="source-tools">자주 사용하는 도구·자료 <small>기술명뿐 아니라 문서·업무 방식도 포함합니다.</small></label>
+                    <input id="source-tools" name="tools" type="text" placeholder="예: Excel, PowerPoint, 회의록, 체크리스트, 생성형 AI">
+                  </div>
+                  <div class="field field-wide">
+                    <label for="source-known">동료나 고객은 어떤 일이 생길 때 나를 찾나요? <small>‘성실하다’보다 해결하는 문제와 반복해서 맡는 일을 씁니다.</small></label>
+                    <textarea id="source-known" name="knownFor" placeholder="예: 여러 부서에서 형식이 다른 자료가 모였을 때, 누락을 확인하고 한 장짜리 보고서로 정리해야 할 때 나를 찾는다." required data-source-field></textarea>
+                  </div>
+                  <div class="field field-wide">
+                    <label for="source-values">일할 때 중요하게 지키는 기준은 무엇인가요? <small>최대 3개. 행동으로 확인할 수 있는 말이 좋습니다.</small></label>
+                    <input id="source-values" name="workValues" type="text" placeholder="예: 근거가 없는 수치를 쓰지 않는다 / 상대가 다음 행동을 알 수 있게 정리한다">
+                  </div>
+                </div>
+              </section>
+
+              <section class="builder-step" aria-labelledby="source-step-3">
+                <div class="step-label"><span>STEP 03</span><strong id="source-step-3">대표 경험을 증거로 바꾸기</strong></div>
+                <div class="builder-grid">
+                  <div class="field">
+                    <label for="source-situation">어떤 상황이나 문제가 있었나요?</label>
+                    <textarea id="source-situation" name="projectSituation" placeholder="예: 매주 4개 부서의 진척 자료를 취합했지만 양식이 달라 보고서 작성에 3시간이 걸렸다." required data-source-field></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="source-action">그 상황에서 내가 직접 한 행동은?</label>
+                    <textarea id="source-action" name="projectAction" placeholder="예: 공통 항목을 정의하고 입력 양식을 통일한 뒤, 누락을 찾는 체크리스트를 만들었다." required data-source-field></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="source-result">무엇이 달라졌고 어떻게 확인할 수 있나요? <small>숫자가 없으면 관찰 가능한 변화로 씁니다.</small></label>
+                    <textarea id="source-result" name="projectResult" placeholder="예: 작성 시간이 3시간에서 1시간으로 줄었고, 팀장이 같은 양식을 다음 분기에도 사용했다." required data-source-field></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="source-evidence">근거로 제시할 수 있는 자료 또는 확인이 필요한 부분</label>
+                    <textarea id="source-evidence" name="evidence" placeholder="예: 이전/이후 보고서, 실제 작성 시간 메모. 정확한 기간은 확인 필요."></textarea>
+                  </div>
+                </div>
+              </section>
+
+              <section class="builder-step" aria-labelledby="source-step-4">
+                <div class="step-label"><span>STEP 04</span><strong id="source-step-4">기존 자료 더하기</strong></div>
+                <div class="builder-grid">
+                  <div class="field field-wide">
+                    <label for="source-raw">이력서·자기소개·업무 메모를 그대로 붙여넣기 <small>정리되지 않아도 됩니다. 위 질문에 없던 사실을 보충하는 재료입니다.</small></label>
+                    <textarea class="tall" id="source-raw" name="rawSource" placeholder="여기에 기존 이력서 문장, 프로젝트 메모, 교육·자격, 공개 가능한 연락 정보를 붙여넣으세요."></textarea>
+                  </div>
+                  <div class="field field-wide file-drop">
+                    <label for="source-files">참고 파일 선택 <small>TXT·MD·CSV는 원소스에 내용을 포함하고, DOCX·PDF·XLSX·PPTX는 파일명을 기록해 다음 AI 작업에 함께 첨부하도록 안내합니다.</small></label>
+                    <input id="source-files" name="sourceFiles" type="file" multiple accept=".txt,.md,.csv,.docx,.pdf,.xlsx,.pptx">
+                    <ul class="file-list" id="source-file-list" aria-live="polite"></ul>
+                  </div>
+                  <div class="field">
+                    <label for="source-tone">원하는 인상</label>
+                    <select id="source-tone" name="tone">
+                      <option>단정하고 신뢰감 있게</option>
+                      <option>실무적이고 친근하게</option>
+                      <option>전문성과 성과 중심으로</option>
+                      <option>차분하고 탐구적인 분위기로</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="source-contact">공개 가능한 연락 수단 <small>없으면 비워둡니다.</small></label>
+                    <input id="source-contact" name="contact" type="text" placeholder="예: 업무용 이메일 또는 공개 프로필 URL">
+                  </div>
+                </div>
+                <p class="privacy-note"><strong>입력 전 확인.</strong> 주민등록번호, 개인 전화번호, 고객 명단, 사내 비밀, 비밀번호·API 키는 넣지 않습니다. 이 입력 도구는 서버로 전송하거나 저장하지 않으며, 새로고침하면 작성 내용이 사라집니다.</p>
+              </section>
+
+              <div class="builder-actions">
+                <button class="action-button primary" type="button" data-build-source>원소스 만들기</button>
+                <button class="action-button" type="button" data-copy-source disabled>원소스 복사</button>
+                <button class="action-button" type="button" data-download-source disabled>Markdown 저장</button>
+                <button class="action-button" type="reset" data-reset-source>입력 지우기</button>
+                <span class="builder-status" id="source-builder-status" role="status" aria-live="polite">핵심 질문 8개를 먼저 작성하세요.</span>
+              </div>
+
+              <section class="source-output" id="source-output" aria-labelledby="source-output-title">
+                <div class="source-output-head"><span id="source-output-title">CAREER-SOURCE.MD · 저장 전 확인</span><span>내가 입력한 사실이 빠지지 않았는지 확인하세요</span></div>
+                <pre><code id="source-preview"></code></pre>
+              </section>
+            </div>
+          </form>
+
+          <div class="key-message concept-block">프롬프트는 주문문이 아니라 <u>업무 인수인계서</u>다.<small>핵심은 길게 쓰는 것이 아니라 지시·맥락·퓨샷을 서로 섞이지 않게 전달하는 것입니다.</small></div>
+
+          <section class="m2-learning-stage m2-stage-core concept-block" aria-labelledby="m2-stage-core-title">
+            <header class="learning-stage-head">
+              <div class="learning-stage-index"><span>CONCEPT STAGE</span><strong>01</strong></div>
+              <div class="learning-stage-copy">
+                <p>프롬프트의 기본 부품</p>
+                <h3 id="m2-stage-core-title">먼저 지시·맥락·퓨샷만 구분합니다</h3>
+                <span>세 요소를 한꺼번에 쓰기 전에 각각 어떤 역할을 하는지 하나씩 이해합니다.</span>
+                <div class="stage-route" aria-label="프롬프트 3요소 학습 순서"><b>지시</b><i>→</i><b>맥락</b><i>→</i><b>퓨샷</b></div>
+              </div>
+            </header>
+
+          <div class="concept-story-stack prompt-stories">
+            <section class="concept-story">
+              <div class="concept-story-visual prompt-visual instruction" role="img" aria-label="여러 결과 후보 가운데 목표에 맞는 결과 하나를 선택하는 지시의 시각화"></div>
+              <div class="concept-story-body">
+                <span class="story-kicker">01 · INSTRUCTION</span>
+                <h3>지시 · AI가 해야 할 일을 정합니다</h3>
+                <p>지시는 AI에게 맡길 <strong>행동·입력 자료·산출물 형태</strong>를 분명하게 전달하는 부분입니다. “정리해줘”처럼 행동만 말하면 AI가 결과물의 범위를 임의로 정합니다. 사용할 자료와 결과 형태까지 한 문장에 넣으면 작업의 방향이 좁아집니다.</p>
+                <div class="story-example"><span>프로필 실습 예시</span><code>`career-source.md`의 확인된 사실만 사용해 한 파일 HTML 프로필을 만들어줘.</code></div>
+                <p class="story-question"><strong>작성할 때 묻기</strong> · 무엇을, 어떤 자료로, 어떤 형태로 만들 것인가?</p>
+              </div>
+            </section>
+
+            <section class="concept-story">
+              <div class="concept-story-visual prompt-visual context" role="img" aria-label="독자, 목적, 자료가 서로 연결되어 결과의 강조점을 정하는 맥락의 시각화"></div>
+              <div class="concept-story-body">
+                <span class="story-kicker">02 · CONTEXT</span>
+                <h3>맥락 · 결과가 쓰일 상황을 알려줍니다</h3>
+                <p>맥락은 <strong>누가 보고, 왜 필요하며, 어디에서 사용할지</strong>를 알려주는 부분입니다. 같은 경력도 채용 담당자에게는 역할과 성과가, 사내 동료에게는 협업 방식과 담당 범위가 먼저 보여야 합니다. 맥락이 있어야 AI가 무엇을 강조하고 무엇을 덜어낼지 판단할 수 있습니다.</p>
+                <div class="story-example"><span>프로필 실습 예시</span><code>독자는 모바일로 빠르게 확인하는 채용 담당자이며, 목적은 핵심 역량과 대표 경험을 이해하는 것이다.</code></div>
+                <p class="story-question"><strong>작성할 때 묻기</strong> · 누가 어디에서 보고, 무엇을 이해하거나 행동해야 하는가?</p>
+              </div>
+            </section>
+
+            <section class="concept-story">
+              <div class="concept-story-visual prompt-visual fewshot" role="img" aria-label="참고 예시의 구조와 분위기가 새로운 결과에 이어지는 퓨샷의 시각화"></div>
+              <div class="concept-story-body">
+                <span class="story-kicker">03 · FEW-SHOT</span>
+                <h3>퓨샷 · 원하는 결과의 모양을 예로 보여줍니다</h3>
+                <p>퓨샷은 원하는 결과와 비슷한 예시를 한두 개 제공하는 방법입니다. 완성된 디자인이 없어도 <strong>섹션 순서·문장 한두 개·참고할 분위기</strong>를 보여주면 됩니다. 말로 길게 설명하기 어려운 결과의 수준과 패턴을 빠르게 전달할 수 있습니다.</p>
+                <div class="story-example"><span>프로필 실습 예시</span><code>소개 → 핵심 역량 3개 → 대표 경험 → 연락 수단 순서. 문장은 짧고 단정하게 구성한다.</code></div>
+                <p class="story-question"><strong>작성할 때 묻기</strong> · 설명 대신 보여줄 수 있는 구성이나 문장 예시가 있는가?</p>
+              </div>
+            </section>
+          </div>
+
+            <section class="fewshot-reference-asset" aria-labelledby="fewshot-reference-title">
+              <header class="fewshot-reference-head">
+                <div><span>03-1 · FEW-SHOT PRACTICE ASSET</span><strong>실습 첨부 자료</strong></div>
+                <div><h3 id="fewshot-reference-title">프로필 카드의 ‘내용’이 아니라 ‘구성’을 보여주는 참고 이미지</h3><p>퓨샷은 원하는 결과의 모양을 설명 대신 보여주는 예시입니다. 아래 이미지를 내려받아 <code>career-source.md</code>와 함께 첨부합니다.</p></div>
+              </header>
+              <div class="fewshot-reference-body">
+                <figure>
+                  <a href="assets/fewshot-profile-card-hwang-soohyun.png" download="퓨샷_프로필카드_참고이미지.png" aria-label="퓨샷 프로필 카드 참고 이미지 다운로드">
+                    <img src="assets/fewshot-profile-card-hwang-soohyun.png" alt="콘텐츠 마케터 황수현의 프로필 개요, 특성, 대표 경험, 강점 키워드를 세로형 카드에 정리한 퓨샷 참고 이미지" loading="lazy" decoding="async" data-fallback>
+                  </a>
+                  <figcaption><strong>퓨샷 참고 이미지</strong><span>이미지를 클릭하면 파일로 내려받습니다.</span></figcaption>
+                </figure>
+                <div class="fewshot-reference-copy">
+                  <span>자료의 역할 구분</span>
+                  <h4>원소스는 사실을, 퓨샷은 결과의 모양을 정합니다</h4>
+                  <p><code>career-source.md</code>에서는 나의 경력과 강점을 가져오고, 참고 이미지에서는 정보의 순서와 구역을 나누는 방식을 가져옵니다.</p>
+                  <div class="fewshot-reference-rules">
+                    <article><b>참고할 구성</b><span>상단 소개 → 프로필 개요 → 핵심 역량 → 대표 경험 → 강점 키워드</span></article>
+                    <article><b>복사하지 않을 내용</b><span>황수현이라는 이름, 직무, 연락처, 성과 수치와 샘플 속 문장</span></article>
+                  </div>
+                  <div class="fewshot-reference-actions">
+                    <a class="action-button primary" href="assets/fewshot-profile-card-hwang-soohyun.png" download="퓨샷_프로필카드_참고이미지.png">실습 이미지 다운로드</a>
+                    <a class="action-button" href="assets/fewshot-profile-card-hwang-soohyun.png" download="퓨샷_프로필카드_참고이미지.png">원본 이미지 다운로드</a>
+                  </div>
+                  <p class="fewshot-file-name"><strong>AI에 첨부할 파일</strong><code>fewshot-profile-card-hwang-soohyun.png</code></p>
+                </div>
+              </div>
+            </section>
+
+            <div class="stage-takeaway">
+              <strong>여기까지 기억</strong>
+              <div><span><b>지시</b>는 무엇을 만들지</span><span><b>맥락</b>은 누가 왜 쓰는지</span><span><b>퓨샷</b>은 어떤 모양을 원하는지</span></div>
+            </div>
+
+            <section class="guided-practice profile-image-practice" aria-labelledby="profile-image-practice-title">
+              <header class="guided-practice-head">
+                <div><span>APPLY 01 · PROMPT 3 ELEMENTS</span><h3 id="profile-image-practice-title">세 요소를 연결해 나의 프로필 이미지를 만듭니다</h3></div>
+                <p><code>career-source.md</code>와 방금 내려받은 참고 이미지를 함께 첨부합니다. 원소스는 사실을, 퓨샷 이미지는 결과의 구성과 분위기를 담당합니다.</p>
+              </header>
+
+              <div class="practice-steps" aria-label="프로필 이미지 실습 순서">
+                <article><span>01 · ATTACH</span><strong>두 자료 첨부</strong><p>원소스와 퓨샷 참고 이미지를 함께 첨부합니다.</p></article>
+                <article><span>02 · DISTINGUISH</span><strong>자료의 역할 구분</strong><p>사실은 원소스, 구성은 참고 이미지에서 가져옵니다.</p></article>
+                <article><span>03 · CREATE</span><strong>이미지 생성</strong><p>4:5 비율의 간단한 프로필 카드를 만듭니다.</p></article>
+              </div>
+
+              <div class="element-legend" aria-label="샘플 프롬프트의 세 요소">
+                <span><b>지시</b> 자료·행동·결과물</span><span><b>맥락</b> 독자·목적·사용처</span><span><b>퓨샷</b> 구성 순서·분위기</span>
+              </div>
+
+              <div class="prompt-shell practice-prompt-shell">
+                <div class="prompt-top"><span>PROFILE-CARD-PROMPT.MD · 원소스 + 퓨샷 이미지</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+                <pre><code># 지시
+
+첨부한 `career-source.md`에서 확인할 수 있는 사실만 사용해
+4:5 비율의 세로형 프로필 카드 이미지를 만들어줘.
+
+이미지에는 이름, 한 줄 소개, 핵심 역량 3개,
+대표 경험 1개만 포함해. 한국어 문장은 짧고 정확하게 표현해.
+
+자료에 없는 회사명·직책·자격·수치·성과는 만들지 마.
+인물 사진을 첨부하지 않았다면 임의의 얼굴을 만들지 말고
+이니셜이나 추상적인 그래픽을 사용해.
+
+# 맥락
+
+이 이미지는 나를 처음 보는 사람이 확인하는 온라인 프로필의 첫 화면이다.
+독자는 모바일로 빠르게 확인하는 채용 담당자이며,
+내가 어떤 일을 하고 어떤 강점을 가진 사람인지 이해해야 한다.
+
+# 퓨샷
+
+첨부한 `fewshot-profile-card-hwang-soohyun.png`를 참고 이미지로 사용해.
+
+참고할 것: 상단 소개, 번호가 있는 정보 구역, 카드형 핵심 역량,
+대표 경험을 강조하는 정보 위계, 밝은 배경과 짙은 파란색 포인트
+
+가져오지 않을 것: 참고 이미지의 이름·직무·연락처·성과 수치·문장
+
+내 프로필 구성: 이름과 한 줄 소개 → 프로필 개요 → 핵심 역량 3개
+→ 대표 경험 → 강점 키워드
+
+참고 이미지와 똑같이 복제하지 말고,
+내 원소스의 정보량에 맞춰 단정하게 재구성해.</code></pre>
+              </div>
+
+              <p class="practice-reality-note"><strong>현실적인 범위.</strong> 이미지 안의 한국어가 많아질수록 오탈자가 생길 수 있습니다. 첫 실습에서는 정보량을 네 구역으로 제한하고, 사진이 없을 때 AI가 임의의 얼굴을 만들지 않도록 명시합니다.</p>
+            </section>
+          </section>
+
+          <section class="m2-learning-stage m2-stage-foundation concept-block" aria-labelledby="m2-stage-foundation-title">
+            <header class="learning-stage-head">
+              <div class="learning-stage-index"><span>CONCEPT + LAB</span><strong>02</strong></div>
+              <div class="learning-stage-copy">
+                <p>MARKDOWN · 긴 문서의 일부로 원문 구조를 먼저 확인하기</p>
+                <h3 id="m2-stage-foundation-title">마크다운 활용 - 방대한 문서를 활용 가능한 자료로 만들기</h3>
+                <span>먼저 1~3쪽에서 제목·목록·표·페이지 출처가 Markdown으로 어떻게 표현되는지 확인합니다. 전체 문서 변환은 같은 원리를 반복 적용하는 독립 확장 실습입니다.</span>
+                <div class="stage-route stage-route-tools" aria-label="긴 문서 Markdown 샘플 변환 순서"><b>PDF 원문</b><i>→</i><b>1~3쪽 샘플</b><i>→</i><b>구조 확인</b><i>→</i><b>확장 선택</b></div>
+              </div>
+            </header>
+
+          <div class="concept-story-stack foundation-stories">
+            <section class="concept-story">
+              <div class="concept-story-visual foundation-visual markdown" role="img" aria-label="뒤섞인 긴 문장이 제목, 목록, 인용과 코드 구역으로 정돈되는 Markdown 시각화"></div>
+              <article class="deep-dive-card markdown-card">
+              <span class="deep-kicker">MARKDOWN · STRUCTURED ORIGINAL</span>
+              <h3>원문은 유지하고, 문서의 구조를 텍스트에 표시합니다</h3>
+              <p>100쪽이 넘는 PDF는 화면에서는 읽을 수 있지만 문단의 역할과 표의 관계를 재사용하기 어렵습니다. Markdown은 내용을 요약하거나 새로 쓰는 방식이 아니라 <strong>원문의 제목·문단·목록·표·페이지 경계</strong>를 기호로 표시해 사람과 AI가 같은 구조로 읽게 만드는 작성법입니다.</p>
+              <div class="syntax-table" role="table" aria-label="Markdown 핵심 기호">
+                <div role="row"><code># 제목</code><span>큰 구역을 나눕니다</span></div>
+                <div role="row"><code>## 소제목</code><span>구역 안의 세부 항목을 나눕니다</span></div>
+                <div role="row"><code>- 목록</code><span>조건·자료·예시를 한 항목씩 분리합니다</span></div>
+                <div role="row"><code>`파일명`</code><span>파일·명령·정확히 지킬 표현을 표시합니다</span></div>
+                <div role="row"><code>&gt; 인용</code><span>원문이나 참고 문장을 다른 내용과 구분합니다</span></div>
+              </div>
+              <p class="concept-caution"><strong>기억할 점.</strong> Markdown이 AI의 문서 처리 한도를 늘리거나 사실을 검증해주지는 않습니다. 대신 어떤 부분을 사용했고 근거가 몇 쪽인지 남겨 누락·혼선·출처 상실을 줄여줍니다.</p>
+              <section class="markdown-render-compare" aria-labelledby="markdown-render-compare-title">
+                <header>
+                  <span>SYNTAX → RENDER</span>
+                  <h4 id="markdown-render-compare-title">기호로 쓴 원문은 이렇게 보입니다</h4>
+                  <p>왼쪽은 Markdown 파일에 입력하는 내용, 오른쪽은 화면에 렌더링된 결과입니다.</p>
+                </header>
+                <div class="markdown-render-head" aria-hidden="true"><strong>MARKDOWN 원문</strong><strong>렌더링 결과</strong></div>
+                <div class="markdown-render-row"><pre><code># 의사소통능력</code></pre><div class="markdown-preview"><strong class="preview-h1">의사소통능력</strong></div></div>
+                <div class="markdown-render-row"><pre><code>## 문서이해능력</code></pre><div class="markdown-preview"><strong class="preview-h2">문서이해능력</strong></div></div>
+                <div class="markdown-render-row"><pre><code>- 문서의 목적 파악
+- 핵심 내용 확인</code></pre><div class="markdown-preview"><ul><li>문서의 목적 파악</li><li>핵심 내용 확인</li></ul></div></div>
+                <div class="markdown-render-row"><pre><code>**핵심어**를 표시합니다.</code></pre><div class="markdown-preview"><strong>핵심어</strong>를 표시합니다.</div></div>
+                <div class="markdown-render-row"><pre><code>&gt; 출처: 원문 p.27</code></pre><div class="markdown-preview"><blockquote>출처: 원문 p.27</blockquote></div></div>
+                <div class="markdown-render-row"><pre><code>| 구분 | 내용 |
+|---|---|
+| 목적 | 정보 전달 |</code></pre><div class="markdown-preview"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>목적</td><td>정보 전달</td></tr></tbody></table></div></div>
+              </section>
+              </article>
+            </section>
+
+          </div>
+
+            <aside class="practice-reality-note"><strong>필수 실습.</strong> 1~3쪽만 변환해 원문·페이지·제목·목록이 보존되는지 확인합니다. 전체 115쪽을 완성하지 않아도 메타프롬프팅과 다음 모듈로 이동할 수 있습니다.</aside>
+
+            <div class="longdoc-flow" aria-label="긴 PDF 원문의 일부를 구조가 보이는 Markdown으로 바꾸는 과정">
+              <article class="longdoc-node source"><span>INPUT</span><strong>PDF 원문</strong><p>고정된 문서에서 먼저 1~3쪽을 골라 구조가 보이는 텍스트로 바꿉니다.</p></article>
+              <i>→</i>
+              <article class="longdoc-node map"><span>CONVERT</span><strong>원문 추출 · 구조 보존</strong><p>제목·목록·표·페이지 순서를 유지하고, 읽을 수 없는 부분은 임의로 채우지 않습니다.</p></article>
+              <i>→</i>
+              <article class="longdoc-node use"><span>OUTPUT</span><strong><code>ncs-guide-sample.md</code></strong><p>원문 1~3쪽과 페이지 근거를 보존한 확인용 Markdown 샘플입니다.</p></article>
+            </div>
+
+            <blockquote class="warehouse-message"><strong>PDF가 고정된 원문이라면 Markdown은 구조가 보이는 원문입니다.</strong><span>내용을 줄이거나 바꾸는 것이 아니라, 제목·목록·표·페이지 근거를 텍스트에 표시합니다. 우선 작은 구간을 확인한 뒤에만 전체 문서로 확장합니다.</span></blockquote>
+
+            <section class="document-source-card" aria-labelledby="markdown-source-title">
+              <div class="document-page-badge"><strong>115</strong><span>PAGES</span></div>
+              <div>
+                <span>OFFICIAL PRACTICE DOCUMENT · 한국산업인력공단 NCS</span>
+                <h3 id="markdown-source-title">직업기초능력 가이드북 · 의사소통능력 학습자용</h3>
+                <p>문서이해·문서작성·경청·의사표현 등 모든 직업인에게 공통으로 필요한 내용을 담고 있어, 직무가 다른 수강생도 같은 자료로 문서 구조화 실습을 진행할 수 있습니다.</p>
+                <div class="document-source-actions"><a class="action-button primary" href="assets/documents/NCS_직업기초능력_의사소통능력_학습자용.pdf" download="NCS_직업기초능력_의사소통능력_학습자용.pdf">실습 PDF 다운로드</a><a href="https://m.ncs.go.kr/common/file/viewFile2.do?mgmtNo=22" target="_blank" rel="noopener noreferrer">공식 원문 열기</a><a href="https://ncs.go.kr/blind/index.do" target="_blank" rel="noopener noreferrer">NCS 저작권 정책 확인</a><span>교육 목적의 실습 자료입니다. 제3자 저작물이므로 별도 재배포·수정 전 공식 출처와 이용 조건을 확인하세요.</span></div>
+              </div>
+            </section>
+
+            <div class="markdown-example markdown-output-map">
+              <div class="markdown-example-copy"><span>ONE FAITHFUL SAMPLE</span><h3>작은 구간에서 원문과 페이지 경계를 함께 남깁니다</h3><p>AI가 내용을 요약하거나 프로필 문장으로 바꾸지 않게 합니다. 1~3쪽의 순서와 페이지 표시가 맞는지 직접 대조하는 것이 필수 실습의 끝입니다.</p></div>
+              <pre><code># 직업기초능력 가이드북 · 의사소통능력
+
+## 원문 p.1
+[표지의 확인 가능한 텍스트를 원문 그대로 기록]
+
+## 원문 p.2
+### 목차
+- Ⅰ. 의사소통능력
+- Ⅱ. 문서이해능력
+
+## 원문 p.3
+[확인 가능한 본문과 목록을 원문 순서대로 기록]
+
+> 변환 메모: 판독이 어려운 도표 1개 · 원문 p.3</code></pre>
+            </div>
+
+            <div class="prompt-shell practice-prompt-shell markdown-practice-prompt">
+              <div class="prompt-top"><span>필수 · MARKDOWN 샘플 변환</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+              <pre><code>첨부한 NCS 의사소통능력 가이드북의 1~3쪽을
+원문의 내용과 순서를 유지해 Markdown 형식으로 정리해줘.
+
+제목·목록·표·페이지 구분을 보존하고,
+요약하거나 내용을 추가하지 마.
+읽기 어려운 부분은 `[판독 필요 · p.쪽수]`로 표시해.
+결과는 `ncs-guide-sample.md`로 저장해.</code></pre>
+            </div>
+
+            <aside class="practice-reality-note"><strong>확장 실습 · 다음 모듈과 독립.</strong> 샘플이 원문과 일치할 때만 같은 규칙으로 전체 PDF를 구간별 변환합니다. 완성 파일은 개인 포트폴리오의 필수 입력이나 개인 경력의 근거로 사용하지 않습니다.</aside>
+            <div class="prompt-shell practice-prompt-shell markdown-practice-prompt">
+              <div class="prompt-top"><span>확장 · PDF 원문 전체 변환</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+              <pre><code>확인한 `ncs-guide-sample.md`와 같은 규칙으로
+첨부 PDF 전체를 원문 순서대로 Markdown으로 변환해줘.
+
+10~15쪽씩 나누어 저장하고, 각 페이지 번호를 남겨.
+요약하거나 내용을 추가하지 말고,
+마지막에 누락된 페이지가 없는지 확인해.</code></pre>
+            </div>
+          </section>
+
+          <section class="m2-learning-stage m2-stage-practice concept-block" aria-labelledby="m2-stage-practice-title">
+            <header class="learning-stage-head">
+              <div class="learning-stage-index"><span>CONCEPT + LAB</span><strong>03</strong></div>
+              <div class="learning-stage-copy">
+                <p>준비된 자료와 목적을 반복 가능한 구조로 바꾸기</p>
+                <h3 id="m2-stage-practice-title">메타 프롬프팅 : AI에게 마스터 프롬프트 설계를 요청합니다</h3>
+                <span>내가 아는 목적·자료·조건을 먼저 제공하고, AI가 부족한 맥락을 질문한 뒤 반복 사용할 수 있는 프롬프트를 설계하게 합니다.</span>
+                <div class="stage-route stage-route-practice" aria-label="메타프롬프팅 실습 순서"><b>목적·자료 전달</b><i>→</i><b>부족한 맥락 질문</b><i>→</i><b>내 답으로 보완</b><i>→</i><b>마스터 프롬프트</b></div>
+              </div>
+            </header>
+
+          <div class="concept-story-stack foundation-stories meta-only-story">
+            <section class="concept-story">
+              <div class="concept-story-visual foundation-visual meta" role="img" aria-label="사람과 AI가 질문과 답변을 주고받아 반복 가능한 마스터 프롬프트를 설계하는 메타프롬프팅 시각화"></div>
+              <article class="deep-dive-card meta-card">
+                <span class="deep-kicker">META-PROMPTING · PROMPT FOR A PROMPT</span>
+                <h3>결과물이 아니라 ‘좋은 요청의 설계’를 먼저 맡깁니다</h3>
+                <p>메타프롬프팅은 짧은 마법 문구가 아닙니다. 내가 알고 있는 <strong>목적·자료·독자·조건</strong>을 먼저 전달하고, AI가 결과에 영향을 주는 부족한 맥락을 질문하게 한 뒤, 답변 전체를 반복 가능한 마스터 프롬프트로 설계하게 하는 과정입니다.</p>
+                <ol class="meta-steps">
+                  <li><b>알고 있는 것 제공</b><span>목적과 <code>career-source.md</code>, 원하는 결과 구성을 먼저 알려줍니다.</span></li>
+                  <li><b>부족한 것 질문</b><span>결과에 영향을 주는 질문만 한 번에 하나씩 받습니다.</span></li>
+                  <li><b>내 답으로 보완</b><span>모르는 사실을 AI가 추측하지 않도록 직접 답합니다.</span></li>
+                  <li><b>반복 구조 생성</b><span>바꿔 쓸 항목을 변수로 분리한 마스터 프롬프트를 받습니다.</span></li>
+                </ol>
+              </article>
+            </section>
+          </div>
+
+          <div class="meta-trigger-message">
+            <span>THE TRIGGER SENTENCE</span>
+            <blockquote>“이 작업을 수행하기 위한 구조화된 마스터 프롬프트를 작성하자.”</blockquote>
+            <p>이 문장 앞에 목적·자료·조건이 준비되어 있어야 합니다. 문장 뒤에는 <strong>작성 전에 부족한 맥락을 질문하라</strong>는 절차를 붙여야 실제 메타프롬프팅이 됩니다.</p>
+          </div>
+
+          <form class="prompt-builder" id="prompt-builder">
+            <div class="prompt-builder-head">
+              <div><span>HANDS-ON · META-PROMPT BUILDER</span><h3>내가 아는 내용을 먼저 채워<br>마스터 프롬프트 제작을 요청합니다</h3></div>
+              <p><code>career-source.md</code>가 준비된 상태에서 목적과 사용 상황을 입력합니다. 앞서 만든 프로필 이미지나 퓨샷은 선택 자료입니다. 결과물 자체가 아니라, 결과물을 만들 마스터 프롬프트를 요청합니다.</p>
+            </div>
+            <div class="builder-body">
+              <div class="builder-grid">
+                <div class="field">
+                  <label for="prompt-output">만들 결과물</label>
+                  <select id="prompt-output" name="outputType">
+                    <option>한 파일 HTML 프로필 페이지</option>
+                    <option>한 장 프로필 카드 이미지</option>
+                    <option>채용 담당자용 자기소개</option>
+                    <option>사내 소개용 경력 요약</option>
+                    <option>프로젝트 제안용 소개문</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="prompt-audience">이 결과물을 볼 사람</label>
+                  <input id="prompt-audience" name="audience" type="text" placeholder="예: 모바일로 빠르게 확인하는 채용 담당자" required>
+                </div>
+                <div class="field field-wide">
+                  <label for="prompt-goal">상대가 결과를 보고 이해하거나 행동해야 할 것</label>
+                  <textarea id="prompt-goal" name="goal" placeholder="예: 내가 복잡한 자료를 정확한 보고서로 바꾸는 실무자임을 이해하고 대표 프로젝트를 확인한다." required></textarea>
+                </div>
+                <div class="field field-wide">
+                  <label for="prompt-example">참고할 결과 구성 또는 예시 <small>앞서 배운 퓨샷처럼 섹션 순서나 문장 한두 개를 적어도 됩니다.</small></label>
+                  <textarea id="prompt-example" name="example" placeholder="예: 첫 화면 소개 → 핵심 역량 3개 → 대표 경험 → 연락 수단" required></textarea>
+                </div>
+                <div class="field field-wide">
+                  <label for="prompt-extra">추가 제약 또는 원하는 분위기</label>
+                  <input id="prompt-extra" name="extra" type="text" placeholder="예: 단정하고 신뢰감 있게, 과한 애니메이션과 작은 글자 제외">
+                </div>
+              </div>
+              <div class="builder-actions">
+                <button class="action-button primary" type="button" data-build-prompt>메타프롬프트 만들기</button>
+                <button class="action-button" type="button" data-copy-built-prompt disabled>메타프롬프트 복사</button>
+                <button class="action-button" type="button" data-download-built-prompt disabled>Markdown 저장</button>
+                <span class="builder-status" id="prompt-builder-status" role="status" aria-live="polite">결과물·독자·목적·참고 구성을 입력하세요.</span>
+              </div>
+              <section class="source-output" id="prompt-output-preview" aria-labelledby="prompt-output-title">
+                <div class="source-output-head"><span id="prompt-output-title">MASTER-PROMPT-REQUEST.MD · 미리보기</span><span>AI에게 붙여넣고 질문에 답합니다</span></div>
+                <pre><code id="built-prompt-preview"></code></pre>
+              </section>
+            </div>
+          </form>
+
+          <div class="check-grid">
+            <div class="check-card"><strong>필수 산출물</strong><ul><li><code>career-source.md</code>가 준비됨</li><li>결과물·독자·목적·참고 구성을 입력함</li><li>AI가 부족한 맥락을 먼저 질문하도록 요청함</li><li>변수로 재사용할 수 있는 마스터 프롬프트를 받음</li></ul></div>
+            <div class="recovery-card"><strong>질문이 너무 많거나 막힐 때</strong><ul><li>결과에 영향을 주는 질문만 최대 5개로 제한합니다.</li><li>한 번에 하나씩 질문하게 합니다.</li><li>모르는 사실은 추측하지 말고 <code>[확인 필요]</code>로 남깁니다.</li></ul></div>
+          </div>
+          </section>
+
+        </div>
+      </section>
+
+      <!-- M3 -->
+      <section class="module" id="m3">
+        <div class="content-wrap">
+          <header class="module-head">
+            <div class="module-number">M3</div>
+            <div>
+              <span class="module-phase">PHASE 02 · 표현</span>
+              <p class="module-kicker">Representation</p>
+              <h2 class="module-title">같은 자료, 다른 결과 형식</h2>
+              <div class="module-meta"><span class="tag">HTML/CSS</span><span class="tag">SVG</span><span class="tag">PNG/JPG</span><span class="tag">Claude Design</span><span class="tag output">campaign-card.png + performance-profile.html</span></div>
+            </div>
+          </header>
+
+          <p class="module-bridge"><strong>M3부터는 내가 만든 개인 원소스를 사용하지 않습니다.</strong> 모두에게 동일하게 제공되는 가상 퍼포먼스 마케터 자료를 사용해, 같은 실무 데이터가 한 장 이미지와 수정 가능한 HTML로 어떻게 달라지는지 확인합니다.</p>
+
+          <figure class="module-visual-stage format-lab concept-block">
+            <img src="assets/concept-m3-format-lab-v2.png" alt="동일한 실무 자료가 반응형 HTML 화면, 확대 가능한 벡터 그래픽, 픽셀 이미지로 표현되는 형식 비교 실험실" loading="lazy" decoding="async" data-fallback>
+            <figcaption><strong>형식 비교 실험실</strong><span>HTML은 내용과 배치가 화면에 맞춰 변하고, 벡터는 선명하게 확대되며, 비트맵은 보이는 모습을 한 장으로 고정합니다.</span></figcaption>
+          </figure>
+
+          <div class="format-story-stack concept-block">
+            <article class="format-story">
+              <div class="format-device html-device" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+              <div><span>01 · STRUCTURE</span><h3>HTML/CSS · 내용이 살아 있는 문서</h3><p>HTML은 제목·문단·링크처럼 <strong>내용의 역할</strong>을 기록하고, CSS는 색·크기·간격과 배치를 정합니다. 문장을 검색하고 복사할 수 있으며 화면 폭에 따라 다시 배치되므로, 내용이 바뀌거나 링크가 필요한 프로필에 적합합니다.</p><div class="use-case-line"><b>이럴 때 선택</b><em>수정 · 검색 · 링크 · 모바일 대응이 필요할 때</em></div></div>
+            </article>
+            <article class="format-story">
+              <div class="format-device vector-device" aria-hidden="true"><i></i><b></b><i></i></div>
+              <div><span>02 · VECTOR</span><h3>SVG · 좌표로 그린 선과 도형</h3><p>SVG는 선과 도형을 좌표와 수식으로 기록합니다. 크기를 크게 바꿔도 가장자리가 선명해 아이콘·로고·간단한 도식에 알맞습니다. 반면 사진처럼 색과 질감이 복잡한 장면을 표현하기에는 구조가 지나치게 복잡해집니다.</p><div class="use-case-line"><b>이럴 때 선택</b><em>여러 크기로 재사용할 아이콘·로고·도식이 필요할 때</em></div></div>
+            </article>
+            <article class="format-story">
+              <div class="format-device pixel-device" aria-hidden="true"></div>
+              <div><span>03 · PIXEL</span><h3>PNG/JPG · 보이는 모습을 고정한 한 장</h3><p>비트맵 이미지는 작은 색점의 배열로 화면을 저장합니다. 메신저나 SNS에 보이는 모습 그대로 보낼 수 있지만, 문구 한 줄을 고쳐도 다시 만들어야 하고 작은 이미지를 크게 확대하면 픽셀이 드러납니다.</p><div class="use-case-line"><b>이럴 때 선택</b><em>메신저·SNS·썸네일에 한 장으로 빠르게 공유할 때</em></div></div>
+            </article>
+          </div>
+
+          <div class="key-message concept-block">결과물의 품질은 예쁨뿐 아니라 <u>수정·검색·공유·재사용 가능성</u>으로 판단한다.</div>
+
+          <aside class="m3-source-reset concept-block" aria-label="M3 실습 자료 전환 안내">
+            <span>M3 SOURCE RESET</span>
+            <div><h3>개인 원소스는 보관하고, M3 전용 마케팅 샘플을 엽니다</h3><p>이번 실습에서는 교육용 가상 인물 <strong>퍼포먼스 마케터 박서연</strong>과 가상 D2C 브랜드 <strong>루미아랩</strong>의 자료만 사용합니다. M2의 개인 자료와 섞지 않고, 모든 수강생이 같은 자료로 결과 형식의 차이를 비교합니다.</p></div>
+            <code>M3 · 마케팅 공통 샘플</code>
+          </aside>
+
+          <div class="m3-lab-stack concept-block">
+            <section class="m3-lab-panel m3-lab-a" id="m3-lab-a" aria-labelledby="m3-lab-a-title">
+              <header class="m3-lab-head">
+                <div class="m3-lab-index"><span>LAB</span><strong>03-A</strong></div>
+                <div><p>BITMAP · QUICK SHARE</p><h3 id="m3-lab-a-title">성과 데이터를 한 장의 캠페인 카드로 정리합니다</h3><span>개인 프로필이 아니라 제공된 캠페인 데이터를 4:5 비트맵 이미지로 표현합니다.</span></div>
+              </header>
+              <div class="m3-lab-body">
+                <div class="m3-lab-intro">
+                  <div><h4>사용할 자료</h4><p>성과 데이터의 기준은 Excel, 결과의 정보 위계와 분위기는 대시보드 장표에서 가져옵니다. 숫자가 다르면 Excel의 계산 결과를 우선합니다.</p></div>
+                  <div class="m3-inline-assets">
+                    <a href="assets/m3-claude-design-sample/m3_sample_campaign_performance_data.xlsx" download><b>XLSX</b><span>채널·주차별 원본 데이터</span></a>
+                    <a href="assets/m3-claude-design-sample/m3_sample_campaign_performance_dashboard.png" download><b>PNG</b><span>성과 대시보드 장표</span></a>
+                  </div>
+                </div>
+                <div class="m3-a-workspace">
+                  <figure><img src="assets/m3-claude-design-sample/m3_sample_campaign_performance_dashboard.png" alt="광고비, 매출, ROAS, 신규 고객 CAC와 주간 추이, 채널별 ROAS를 보여주는 교육용 캠페인 성과 대시보드" loading="lazy" decoding="async" data-fallback><figcaption><strong>참고 장표</strong><span>핵심 수치와 그래프의 읽는 순서를 참고합니다.</span></figcaption></figure>
+                  <div class="prompt-shell">
+                    <div class="prompt-top"><span>03-A · 캠페인 카드 이미지 프롬프트</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+                    <pre><code># 지시
+첨부 Excel을 수치의 기준으로 사용해
+4:5 세로형 캠페인 성과 요약 이미지를 만들어줘.
+
+# 맥락
+캠페인 배경을 모르는 채용 담당자가
+핵심 성과와 채널 차이를 빠르게 확인하는 자료다.
+
+# 퓨샷
+첨부 대시보드의 정보 순서와 색상 분위기를 참고해
+캠페인명 → 핵심 KPI → 채널별 ROAS → 한 줄 해석 순서로 구성해.
+
+Excel에 없는 수치와 사실은 만들지 말고,
+하단에 `교육용 가상 프로젝트`라고 표시해.</code></pre>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="m3-lab-panel m3-lab-b" id="m3-lab-b" aria-labelledby="m3-lab-b-title">
+              <header class="m3-lab-head">
+                <div class="m3-lab-index"><span>LAB</span><strong>03-B</strong></div>
+                <div><p>CLAUDE DESIGN · RESPONSIVE HTML</p><h3 id="m3-lab-b-title">제공된 네 가지 자료로 퍼포먼스 마케터 프로필 HTML을 만듭니다</h3><span>이력·프로젝트·성과 데이터·시각 장표의 역할을 구분해 하나의 반응형 페이지로 연결합니다.</span></div>
+              </header>
+              <div class="m3-lab-body">
+                <section class="m3-sample-pack" aria-labelledby="m3-sample-pack-title">
+                  <figure>
+                    <a href="assets/m3-claude-design-sample/m3_sample_campaign_performance_dashboard.png" download aria-label="캠페인 성과 대시보드 이미지 다운로드"><img src="assets/m3-claude-design-sample/m3_sample_campaign_performance_dashboard.png" alt="박서연 퍼포먼스 마케터 HTML 실습에 첨부할 캠페인 성과 대시보드" loading="lazy" decoding="async" data-fallback></a>
+                    <figcaption><strong>성과 시각화 장표</strong><span>HTML의 프로젝트 성과 섹션에서 정보 위계와 차트 구성을 참고합니다.</span></figcaption>
+                  </figure>
+                  <div class="m3-sample-pack-copy">
+                    <span>M3 SAMPLE DATA PACK · FICTIONAL</span>
+                    <h4 id="m3-sample-pack-title">Claude Design에 첨부할 실습 자료</h4>
+                    <p>각 파일은 서로 다른 역할을 가집니다. 이력서는 사람을, 보고서는 프로젝트 과정을, Excel은 정확한 수치를, PNG는 시각적 강조 순서를 설명합니다.</p>
+                    <div class="m3-file-list">
+                      <a href="assets/m3-claude-design-sample/m3_sample_park_seoyeon_resume.docx" download><b>01 · DOCX</b><strong>박서연 이력서</strong><span>경력 · 역할 · 핵심 역량</span></a>
+                      <a href="assets/m3-claude-design-sample/m3_sample_aqua_shield_project_report.pdf" download><b>02 · PDF</b><strong>프로젝트 결과 보고서</strong><span>문제 · 가설 · 실행 · 성과</span></a>
+                      <a href="assets/m3-claude-design-sample/m3_sample_campaign_performance_data.xlsx" download><b>03 · XLSX</b><strong>캠페인 성과 데이터</strong><span>채널별 · 주차별 수치와 계산식</span></a>
+                      <a href="assets/m3-claude-design-sample/m3_sample_campaign_performance_dashboard.png" download><b>04 · PNG</b><strong>성과 대시보드 장표</strong><span>KPI · 추이 · 채널 비교 그래프</span></a>
+                    </div>
+                    <div class="m3-pack-actions"><a class="action-button primary" href="assets/m3-claude-design-sample/m3_sample_claude_design_materials.zip" download>전체 실습자료 ZIP 다운로드</a><a class="action-button" href="assets/m3-claude-design-sample/README_실습자료.md" target="_blank" rel="noopener">자료 설명 보기</a></div>
+                  </div>
+                </section>
+
+                <div class="m3-design-steps" aria-label="Claude Design 실습 순서">
+                  <article><span>01</span><strong>네 파일 첨부</strong><p>이력·과정·수치·시각 기준을 함께 제공합니다.</p></article>
+                  <article><span>02</span><strong>역할을 명시</strong><p>어떤 파일에서 무엇을 가져올지 프롬프트로 구분합니다.</p></article>
+                  <article><span>03</span><strong>디자인 생성</strong><p>Claude Design에서 한 페이지 HTML을 만듭니다.</p></article>
+                  <article><span>04</span><strong>화면 확인</strong><p>데스크톱과 모바일에서 정보 순서를 비교합니다.</p></article>
+                </div>
+
+                <p class="practice-reality-note"><strong>도구 이름 확인.</strong> 이 실습의 <em>Claude Design</em>은 강의에서 안내하는 디자인 생성 화면을 뜻합니다. 사용 중인 계정에 해당 메뉴가 보이지 않으면, 네 파일과 아래 프롬프트를 파일 생성이 가능한 AI 에이전트에 제공해 같은 <code>performance-profile.html</code> 산출물을 만듭니다.</p>
+
+                <div class="prompt-shell m3-claude-prompt">
+                  <div class="prompt-top"><span>03-B · CLAUDE DESIGN MASTER PROMPT</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+                  <pre><code>첨부한 네 가지 실습 자료를 바탕으로
+퍼포먼스 마케터 박서연의 반응형 프로필 HTML을 디자인해줘.
+
+# 자료별 역할
+1. `m3_sample_park_seoyeon_resume.docx`
+   - 이름, 소개, 경력, 역량과 도구의 사실 자료
+2. `m3_sample_aqua_shield_project_report.pdf`
+   - 대표 프로젝트의 문제, 가설, 실행과 학습 자료
+3. `m3_sample_campaign_performance_data.xlsx`
+   - 광고비, 매출, ROAS, CAC, 전환율의 최종 수치 기준
+4. `m3_sample_campaign_performance_dashboard.png`
+   - KPI와 그래프를 강조하는 정보 위계와 분위기의 참고 자료
+
+성과 수치가 다르게 보이면 Excel의 계산 결과를 우선해.
+자료에 없는 경력·회사·연락처·성과는 만들지 마.
+
+# 페이지 목적과 독자
+- 목적: 박서연의 전문성과 대표 프로젝트를 한 화면 흐름으로 설명
+- 독자: 퍼포먼스 마케터를 채용하거나 협업하려는 실무 책임자
+- 사용 환경: 데스크톱과 모바일 브라우저
+
+# 페이지 구조
+1. Hero: 이름, 직무, 한 줄 소개, 핵심 역할
+2. Core strengths: 매체 전략, 측정 설계, 전환 개선, 데이터 해석
+3. Career: 두 회사의 역할과 경험
+4. Featured case: Aqua Shield Sun Serum 프로젝트
+5. Performance: KPI 4개, 주간 추이, 채널별 ROAS
+6. Approach: 문제 → 가설 → 실행 → 학습
+7. Tools & contact: 도구와 샘플 연락처
+
+# 디자인 방향
+- 밝은 바탕과 짙은 네이비를 기본으로 하고 오렌지를 성과 강조에 사용
+- 숫자는 크고 선명하게, 설명은 짧은 문장으로 구성
+- 보고서처럼 딱딱하지 않으면서도 채용용 프로필로 신뢰감 있게 표현
+- 차트는 첨부 데이터의 수치를 정확히 반영하고 축·단위·범례를 표시
+- 과도한 애니메이션, 유리 효과, 장식용 아이콘 반복은 사용하지 않기
+
+# HTML 구성
+- 외부 라이브러리 없이 실행되는 한 파일 `performance-profile.html`
+- HTML 안에 CSS와 필요한 SVG 차트를 함께 포함
+- 390px 모바일에서는 모든 섹션이 한 열로 자연스럽게 재배치
+- 텍스트를 이미지로 만들지 말고 검색·복사 가능한 HTML로 작성
+- 페이지 하단에 `교육용 가상 인물·가상 프로젝트 데이터` 표시
+
+먼저 전체 페이지를 디자인하고,
+그다음 첨부자료와 다른 사실이나 수치가 없는지 화면 안에서 다시 확인해.</code></pre>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="m3-observe-points concept-block">
+            <article><span>COMPARE 01</span><strong>한 장 이미지</strong><p>공유는 빠르지만 내용을 고치거나 검색하기 어렵습니다.</p></article>
+            <article><span>COMPARE 02</span><strong>반응형 HTML</strong><p>자료를 섹션으로 연결하고 화면에 맞춰 다시 배치할 수 있습니다.</p></article>
+            <article><span>COMPARE 03</span><strong>자료의 역할</strong><p>이력·과정·수치·시각 기준을 분리할수록 AI의 임의 해석이 줄어듭니다.</p></article>
+          </div>
+
+          <aside class="m3-source-reset concept-block" aria-label="M4 실습 자료 전환 안내">
+            <span>NEXT SOURCE RESET</span>
+            <div><h3>M3 마케팅 샘플은 닫고, M4에서 새 업무 프로젝트를 엽니다</h3><p>M4·M5는 박서연 자료를 이어 쓰지 않습니다. 별도로 제공하는 <strong>교육 운영 주간보고 공통 ZIP</strong>을 새 작업 폴더로 열어 로컬 에이전트와 사무 자동화를 연습합니다.</p></div>
+            <code>M4·M5 · 교육 운영 공통 샘플</code>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- M4 -->
+      <section class="module module-agent-workspace" id="m4">
+        <div class="content-wrap">
+          <header class="module-head">
+            <div class="module-number">M4</div>
+            <div>
+              <span class="module-phase">PHASE 03 · 내 일을 맡기는 환경</span>
+              <p class="module-kicker">LOCAL AI AGENT</p>
+              <h2 class="module-title">대화창을 넘어, 내 폴더에서 일하는 AI</h2>
+              <div class="module-meta">
+                <span class="tag">웹 대화와 로컬 작업</span>
+                <span class="tag">프로젝트 폴더</span>
+                <span class="tag">지침과 작업 기록</span>
+                <span class="tag">스킬·플러그인·권한</span>
+                <span class="tag output">PROJECT_MAP.md + AGENTS.md + WORKLOG.md</span>
+              </div>
+            </div>
+          </header>
+
+          <article class="module-case-intro concept-block" aria-label="M3에서 M4로 작업공간 전환">
+            <div class="case-copy">
+              <span class="section-label">PROJECT SWITCH · 입력 자료가 바뀝니다</span>
+              <h3>M3 파일을 닫고, 새 교육 운영 프로젝트로 이동합니다</h3>
+              <p>M3의 퍼포먼스 마케터 자료와 결과물은 이번 실습에 복사하지 않습니다. 기존 파일·탭·작업 폴더를 닫은 뒤, 아래에서 제공하는 <strong>교육 운영 주간보고 ZIP</strong>을 새 위치에 풀고 그 폴더만 로컬 AI 에이전트의 작업공간으로 엽니다.</p>
+            </div>
+            <blockquote><strong>전환 순서</strong><br>M3 닫기 → ZIP 다운로드·압축 해제 → <code>m4-m5-office-project</code>만 열기</blockquote>
+          </article>
+
+          <p class="module-bridge"><strong>M3에서는 자료를 첨부해 결과물을 한 번 만들었습니다.</strong> 하지만 월요일마다 새 파일을 다시 올리고, 지난 결과를 찾아 같은 설명을 반복해야 한다면 업무 방식은 달라져야 합니다. 이제 AI에게 답 한 번을 받는 것이 아니라, 원본과 규칙이 남아 있는 <strong>프로젝트 폴더</strong>를 맡깁니다.</p>
+
+          <aside class="practice-reality-note concept-block"><strong>실습 환경 확인.</strong> 여기서 말하는 로컬 AI 에이전트는 내 컴퓨터의 특정 폴더를 작업공간으로 열고, 그 안의 파일을 읽거나 만들 수 있는 도구를 뜻합니다. 먼저 읽기·쓰기 권한을 확인하고, 교안에서 지정한 프로젝트 폴더만 선택합니다.</aside>
+
+          <section class="work-scene work-scene-before" aria-labelledby="m4-scene-title">
+            <div class="work-scene-copy">
+              <span class="scene-label">REAL WORK SCENE</span>
+              <h3 id="m4-scene-title">“지난주 보고서 형식으로 이번 주 것도 만들어 주세요.”</h3>
+              <p>회의 메모는 Word에, 참석 현황은 Excel에, 지난 보고서는 PowerPoint에, 운영 기준은 PDF에 있습니다. 웹 대화에서는 필요한 자료를 그때그때 첨부해 하나의 결과를 만들 수 있습니다. 같은 일을 매주 반복한다면 파일·규칙·결과가 한곳에 남는 로컬 작업공간이 더 자연스럽습니다.</p>
+            </div>
+            <blockquote>차이는 AI의 말투가 아니라<br><strong>어디의 자료를 읽고, 어디에 결과를 남기는가</strong>입니다.</blockquote>
+          </section>
+
+          <figure class="narrative-visual concept-block">
+            <img src="assets/m4-agent-workspace-journey-v3.png" alt="매번 파일을 올리는 웹 대화와 프로젝트 폴더의 원본·규칙·결과물을 이어서 다루는 로컬 AI 에이전트를 비교한 시각 자료" loading="lazy" decoding="async" data-fallback>
+            <figcaption><strong>한 번의 질문에서 계속되는 작업으로</strong><span>웹 대화는 지금 첨부한 자료로 빠르게 결과를 만들고, 로컬 에이전트는 선택한 폴더 안에서 자료를 읽고 파일을 만들며 다음 작업을 위한 기록까지 남깁니다.</span></figcaption>
+          </figure>
+
+          <section class="concept-flow-section" aria-labelledby="m4-choice-title">
+            <header class="concept-flow-head">
+              <span>CONCEPT 01</span>
+              <h3 id="m4-choice-title">웹과 로컬은 우열이 아니라 ‘일의 형태’로 선택합니다</h3>
+              <p>한 번 답을 받는 일인지, 여러 파일이 이어지고 결과를 다시 수정할 일인지 먼저 구분합니다.</p>
+            </header>
+            <div class="surface-choice-stack">
+              <article class="surface-choice web-choice">
+                <div class="surface-choice-mark" aria-hidden="true"><span>WEB</span></div>
+                <div>
+                  <h4>웹 대화가 편한 일</h4>
+                  <p>지금 올린 문서 하나를 요약하거나, 초안을 빠르게 비교하거나, 한 번 사용할 이미지·문서를 만드는 일에 적합합니다.</p>
+                  <ul><li>자료를 직접 첨부하거나 연결한다.</li><li>대화 안에서 결과를 확인하고 다듬는다.</li><li>짧고 독립적인 결과를 빠르게 얻는다.</li></ul>
+                  <p class="scene-example"><b>예</b> 운영 기준 PDF를 첨부해 핵심 조항만 질문한다.</p>
+                </div>
+              </article>
+              <article class="surface-choice local-choice">
+                <div class="surface-choice-mark" aria-hidden="true"><span>LOCAL</span></div>
+                <div>
+                  <h4>로컬 에이전트가 편한 일</h4>
+                  <p>여러 파일을 함께 읽고, 정해진 폴더에 결과를 만들고, 다음 주에도 같은 기준으로 다시 실행하는 일에 적합합니다.</p>
+                  <ul><li>선택한 프로젝트 폴더가 작업 범위가 된다.</li><li>파일을 읽고 만들고 수정하며 필요한 도구를 실행한다.</li><li>규칙과 작업 기록을 파일로 남겨 다음 대화에서 이어간다.</li></ul>
+                  <p class="scene-example"><b>예</b> 매주 바뀐 Excel과 회의 메모로 같은 형식의 운영보고를 다시 만든다.</p>
+                </div>
+              </article>
+            </div>
+            <p class="concept-conclusion"><strong>선택 질문</strong> · “이 결과는 한 번 쓰고 끝나는가, 아니면 같은 폴더에서 다시 고치고 반복할 것인가?”</p>
+          </section>
+
+          <section class="practice-stage" id="m4-lab-a" aria-labelledby="m4-lab-a-title">
+            <header class="practice-stage-head">
+              <div class="practice-stage-number"><span>PRACTICE</span><strong>04-A</strong></div>
+              <div><p>OPEN → INVENTORY → MAP</p><h3 id="m4-lab-a-title">실습 폴더를 열고, AI가 무엇을 읽을 수 있는지 먼저 확인합니다</h3><span>처음부터 보고서를 만들지 않습니다. 먼저 작업 범위와 파일 상태를 눈으로 확인할 수 있는 지도로 바꿉니다.</span></div>
+            </header>
+
+            <div class="practice-stage-body">
+              <section class="download-evidence-strip" aria-label="M4 M5 공통 실습자료">
+                <div><span>COMMON DATA PACK · FICTIONAL</span><h4>교육 운영 주간보고 프로젝트</h4><p>가상의 성인교육 프로그램을 운영하는 실무 상황입니다. 개인 정보가 아닌 공통 샘플이므로 같은 기준으로 결과를 비교할 수 있습니다.</p></div>
+                <a class="action-button primary" href="assets/m4-m5-office-project/M4_M5_AI에이전트_업무프로젝트_실습자료.zip" download>공통 실습자료 ZIP 다운로드</a>
+              </section>
+
+              <ol class="hands-on-sequence" aria-label="프로젝트 시작 순서">
+                <li><span>01</span><div><strong>압축을 풀어 독립 폴더로 둡니다</strong><p>원본·작업본·결과 폴더가 함께 있는지 확인합니다. ZIP 안에서 직접 작업하지 않습니다.</p></div></li>
+                <li><span>02</span><div><strong>로컬 AI 에이전트에서 이 폴더를 엽니다</strong><p>다른 업무 폴더가 아니라 방금 압축을 푼 프로젝트 폴더만 작업공간으로 선택합니다.</p></div></li>
+                <li><span>03</span><div><strong>첫 요청은 ‘수정 없이 조사’입니다</strong><p>파일을 만들기 전에 현재 경로, 폴더 구조, 읽을 수 있는 파일과 읽지 못한 파일부터 보고받습니다.</p></div></li>
+                <li><span>04</span><div><strong>확인한 뒤 PROJECT_MAP.md로 남깁니다</strong><p>화면에 보고된 경로와 파일 목록이 맞는지 수강생이 확인한 다음, 두 번째 요청으로 저장합니다.</p></div></li>
+              </ol>
+
+              <div class="prompt-shell prompt-shell-major">
+                <div class="prompt-top"><span>04-A · 첫 요청 프롬프트</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+                <pre><code>이 폴더는 교육 프로그램 운영보고를 반복 제작하는 실습 프로젝트야.
+
+지금은 어떤 파일도 수정하거나 새로 만들지 마.
+먼저 아래 내용만 조사해서 보고해줘.
+
+1. 현재 작업 폴더의 절대 경로
+2. 폴더와 파일의 전체 구조
+3. 각 파일의 형식과 담긴 정보의 역할
+4. 정상적으로 읽을 수 있는 파일과 읽지 못한 파일
+5. 원본·작업본·최종 결과를 어디에 두어야 하는지
+
+추측한 내용은 사실처럼 쓰지 말고 `[확인 필요]`로 구분해.
+조사 결과를 먼저 화면에 보여줘. 지금은 `PROJECT_MAP.md`를 만들지 말고 내 확인을 기다려.</code></pre>
+              </div>
+
+              <aside class="practice-reality-note"><strong>확인 후 두 번째 요청.</strong> 경로와 파일 목록이 맞으면 <code>보고한 내용이 맞습니다. 그 내용을 루트의 PROJECT_MAP.md로 저장해줘.</code>라고 이어서 요청합니다.</aside>
+
+              <div class="result-proof">
+                <div><span>눈으로 확인할 결과</span><strong>PROJECT_MAP.md</strong></div>
+                <ul><li>현재 작업 폴더가 올바르게 표시되어 있다.</li><li>네 개의 원본 파일이 모두 목록에 있다.</li><li>읽지 못한 파일을 숨기지 않고 별도로 표시했다.</li><li>원본은 <code>00_sources</code>, 결과는 <code>20_outputs</code>로 구분했다.</li></ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="concept-flow-section" aria-labelledby="m4-memory-title">
+            <header class="concept-flow-head">
+              <span>CONCEPT 02</span>
+              <h3 id="m4-memory-title">대화·지침·기록은 서로 다른 기억입니다</h3>
+              <p>모든 내용을 긴 프롬프트 하나에 넣지 않습니다. 지금 할 일, 매번 지킬 규칙, 지난 작업의 상태를 파일별로 나눕니다.</p>
+            </header>
+            <div class="memory-layer-stack">
+              <article><span class="memory-layer-index">NOW</span><div><h4>대화 · 지금 시킬 일</h4><p>“이번 주 파일로 보고서를 만들어줘”처럼 현재 결과에 필요한 요청입니다. 프로젝트가 바뀌면 대화도 목적별로 나눕니다.</p></div></article>
+              <article><span class="memory-layer-index">RULE</span><div><h4>AGENTS.md · 매번 지킬 규칙</h4><p>원본 보존, 사실 추측 금지, 출력 위치, 외부 공개 전 확인처럼 이 폴더에서 계속 적용할 기준입니다.</p></div></article>
+              <article><span class="memory-layer-index">STATE</span><div><h4>WORKLOG.md · 방금 한 일과 다음 할 일</h4><p>바뀐 파일, 확인한 항목, 남은 문제를 기록합니다. 새 대화를 열어도 어디서 이어야 하는지 알 수 있습니다.</p></div></article>
+            </div>
+            <p class="concept-conclusion"><strong>파일명 주의</strong> · 이 교안은 Codex 계열 에이전트의 <code>AGENTS.md</code>를 기준으로 합니다. 다른 도구가 별도 지침 파일명을 요구한다면, 같은 규칙 내용을 그 도구가 실제로 읽는 프로젝트 지침 파일에도 반영합니다.</p>
+          </section>
+
+          <section class="practice-stage" id="m4-lab-b" aria-labelledby="m4-lab-b-title">
+            <header class="practice-stage-head">
+              <div class="practice-stage-number"><span>PRACTICE</span><strong>04-B</strong></div>
+              <div><p>RULE → RECORD → CONTINUE</p><h3 id="m4-lab-b-title">반복할 규칙과 다음 작업의 복귀 지점을 만듭니다</h3><span>AI가 알아서 기억할 것이라 기대하지 않고, 폴더 안에서 다시 읽을 수 있는 문서로 남깁니다.</span></div>
+            </header>
+            <div class="practice-stage-body">
+              <div class="prompt-shell prompt-shell-major">
+                <div class="prompt-top"><span>04-B · 지속 지침과 기록 프롬프트</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+                <pre><code>`PROJECT_MAP.md`와 현재 폴더 구조를 읽고,
+이 프로젝트에서 반복해서 지킬 규칙을 `AGENTS.md`로 정리해줘.
+
+# 프로젝트 목적
+DOCX·XLSX·PPTX·PDF 원본을 바탕으로
+근거를 확인할 수 있는 교육 운영보고를 반복 제작한다.
+
+# 반드시 지킬 규칙
+- `00_sources`의 원본은 수정·이동·이름 변경하지 않는다.
+- 새 파일과 수정본은 `10_working` 또는 `20_outputs`에 만든다.
+- 출석·설문·예산 수치는 최신 Excel을 우선한다.
+- 회의 결정과 담당자는 회의 메모를 우선한다.
+- 운영 제한과 승인 기준은 운영기준 PDF를 우선한다.
+- 자료에 없는 이름·날짜·수치·결정은 만들지 않는다.
+- 충돌하거나 확인되지 않은 내용은 `[확인 필요]`로 남긴다.
+- 삭제·덮어쓰기·외부 전송·공개 배포 전에는 대상과 범위를 먼저 보고한다.
+- 작업을 마치면 변경 파일, 확인한 항목, 다음 할 일을 `WORKLOG.md`에 기록한다.
+
+지침은 짧은 Markdown으로 작성해.
+`AGENTS.md`를 만든 뒤, 오늘 완료한 M4 작업과 다음 단계인 M5-A를 `WORKLOG.md`의 첫 기록으로 남겨줘.
+완성 후 두 파일의 경로와 핵심 내용을 화면에 요약해줘.
+완성된 `AGENTS.md`의 원본 보존·사실 기준·승인 규칙을 내가 확인한 뒤 M5로 넘어간다.</code></pre>
+              </div>
+
+              <div class="folder-output-tree" aria-label="M4 실습 후 프로젝트 폴더 구조">
+                <div class="folder-tree-code"><pre><code>m4-m5-office-project/
+├─ AGENTS.md          ← 이 폴더에서 계속 지킬 규칙
+├─ PROJECT_MAP.md     ← 파일 구조와 역할
+├─ WORKLOG.md         ← 변경 내용과 다음 할 일
+├─ START_HERE.md      ← 실습을 다시 시작할 때 읽는 안내
+├─ 00_sources/        ← 원본 네 파일, 수정하지 않음
+├─ 10_working/        ← 분석표와 작업 중간본
+└─ 20_outputs/        ← 최종 보고서와 실행 도구</code></pre></div>
+                <p><strong>폴더가 곧 업무 맥락입니다.</strong> 이 세 문서가 준비되면 다음 대화에서는 “AGENTS.md와 WORKLOG.md를 읽고 이어서 진행해”라고 요청할 수 있습니다.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="concept-flow-section" aria-labelledby="m4-extension-title">
+            <header class="concept-flow-head">
+              <span>CONCEPT 03</span>
+              <h3 id="m4-extension-title">반복 절차는 스킬로, 외부 서비스 연결은 플러그인·커넥터로 확장합니다</h3>
+              <p>확장 기능부터 연결하는 것이 아니라, 반복할 업무가 분명해진 뒤 필요한 범위만 선택합니다.</p>
+            </header>
+            <div class="extension-lanes">
+              <article><span>SKILL</span><h4>같은 절차를 다시 쓰는 실행 설명서</h4><p>예: “네 파일을 읽어 출처가 표시된 주간보고를 만든다”는 규칙·템플릿·검사 절차를 묶습니다.</p><em>반복 신호 · 같은 입력 구조, 같은 확인, 같은 출력</em></article>
+              <article><span>CONNECTION</span><h4>Drive·Slack·GitHub 같은 외부 서비스 연결</h4><p>도구에 따라 플러그인·커넥터·MCP처럼 이름이 다를 수 있습니다. 파일 검색, 메시지 전송, 저장소 공개처럼 프로젝트 폴더 밖의 서비스와 상호작용할 때 검토합니다.</p><em>연결 신호 · 외부 자료를 읽거나 밖으로 보내야 함</em></article>
+            </div>
+            <div class="permission-stair" aria-label="행동에 따른 확인 범위">
+              <article><span>01</span><strong>읽기</strong><p>대상 파일과 범위를 확인</p></article>
+              <article><span>02</span><strong>만들기·수정</strong><p>출력 경로와 원본 보존 확인</p></article>
+              <article><span>03</span><strong>도구 실행</strong><p>실행 목적과 예상 결과 확인</p></article>
+              <article><span>04</span><strong>발송·공개</strong><p>대상·개인정보·비용을 실행 전에 확인</p></article>
+            </div>
+            <p class="concept-conclusion"><strong>실무 원칙</strong> · 읽기보다 쓰기, 쓰기보다 외부 발송의 영향이 큽니다. 영향이 커질수록 실행 전에 사람이 확인할 범위도 커집니다.</p>
+          </section>
+
+          <p class="source-note concept-block">기능 설명 기준 · <a href="https://learn.chatgpt.com/docs/projects" target="_blank" rel="noopener">프로젝트와 로컬 폴더</a> · <a href="https://learn.chatgpt.com/docs/artifacts-viewer" target="_blank" rel="noopener">문서·표·슬라이드 파일 작업</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">AGENTS.md</a> · <a href="https://learn.chatgpt.com/docs/skills-and-plugins" target="_blank" rel="noopener">스킬과 플러그인</a> · <a href="https://learn.chatgpt.com/docs/agent-approvals-security" target="_blank" rel="noopener">권한과 승인</a></p>
+        </div>
+      </section>
+
+      <!-- M5 -->
+      <section class="module module-office-automation" id="m5">
+        <div class="content-wrap">
+          <header class="module-head">
+            <div class="module-number">M5</div>
+            <div>
+              <span class="module-phase">PHASE 03 · 반복 업무 자동화</span>
+              <p class="module-kicker">OFFICE FILES → REPEATABLE OUTPUT</p>
+              <h2 class="module-title">흩어진 사무자료를, 다시 만들 수 있는 주간보고로</h2>
+              <div class="module-meta">
+                <span class="tag">DOCX·XLSX·PPTX·PDF</span>
+                <span class="tag">자료별 역할과 우선순위</span>
+                <span class="tag">출처 추적</span>
+                <span class="tag warning">선택 확장 · Python 반복 실행</span>
+                <span class="tag output">핵심 · weekly-operations-brief.html + SOURCE_NOTES.md</span>
+              </div>
+            </div>
+          </header>
+
+          <p class="module-bridge"><strong>M4에서 AI가 일할 폴더와 규칙을 만들었습니다.</strong> 이제 같은 작업공간에서 실제 사무 파일 네 개를 읽고 하나의 결과로 연결합니다. 목표는 예쁜 요약 한 번이 아니라, 다음 주 파일로 바꿔도 같은 방식으로 다시 만들 수 있는 업무 흐름입니다.</p>
+
+          <section class="work-scene work-scene-friday" aria-labelledby="m5-scene-title">
+            <div class="work-scene-copy">
+              <span class="scene-label">REAL WORK SCENE · 주간보고를 앞두고</span>
+              <h3 id="m5-scene-title">팀장에게 운영 현황을 보고해야 하는데, 숫자와 결정이 서로 다른 파일에 있습니다</h3>
+              <p>최신 출석은 Excel에 있고, 장소 변경 결정은 회의 메모에 있습니다. 지난주 PPT는 보고 순서를 보여주지만 숫자는 오래되었습니다. PDF에는 개인정보와 승인 기준이 담겨 있습니다. 모든 파일을 같은 비중으로 요약하면 그럴듯하지만 틀린 보고서가 만들어집니다.</p>
+            </div>
+            <blockquote><strong>먼저 정할 것</strong><br>“무슨 정보는 어느 파일을 우선하는가?”</blockquote>
+          </section>
+
+          <figure class="narrative-visual concept-block">
+            <img src="assets/m5-office-automation-pipeline-v3.png" alt="Word 회의 메모, Excel 현황, PowerPoint 지난 보고, PDF 운영기준이 자료별 역할 지도와 확인 단계를 거쳐 주간보고 HTML과 반복 실행 도구로 이어지는 시각 자료" loading="lazy" decoding="async" data-fallback>
+            <figcaption><strong>여러 파일을 합친다는 것은 ‘내용을 섞는 것’이 아닙니다</strong><span>자료마다 맡을 역할을 정하고, 출처가 확실한 정보만 보고서로 이동시키며, 충돌한 내용은 사람이 확인할 목록으로 분리합니다.</span></figcaption>
+          </figure>
+
+          <section class="concept-flow-section" aria-labelledby="m5-role-title">
+            <header class="concept-flow-head">
+              <span>CONCEPT 01</span>
+              <h3 id="m5-role-title">파일 형식이 아니라 ‘업무에서 맡은 역할’로 읽습니다</h3>
+              <p>이 실습의 네 파일은 서로를 대체하지 않습니다. 숫자·결정·표현 방식·운영 제한처럼 잘하는 일이 다릅니다.</p>
+            </header>
+
+            <div class="source-role-stack">
+              <article class="source-role docx-role">
+                <div class="source-file-badge"><b>DOCX</b><span>01</span></div>
+                <div><h4>운영회의 메모 · 결정과 담당자의 정본</h4><p>회의에서 확정한 내용, 담당자, 다음 행동을 찾습니다. 말이 아직 확정되지 않았거나 날짜가 빠진 항목은 그대로 <code>[확인 필요]</code>로 남깁니다.</p><a href="assets/m4-m5-office-project/00_sources/01_운영회의_메모.docx" download>회의 메모 다운로드</a></div>
+              </article>
+              <article class="source-role xlsx-role">
+                <div class="source-file-badge"><b>XLSX</b><span>02</span></div>
+                <div><h4>참가자 운영현황 · 최신 수치와 일정의 정본</h4><p>확정 인원 118명, 출석 104명, 설문 응답 86명, 평균 만족도 4.42점, 예산 집행률 69.2%를 셀과 계산식에서 확인합니다.</p><a href="assets/m4-m5-office-project/00_sources/02_참가자_운영현황.xlsx" download>운영현황 다운로드</a></div>
+              </article>
+              <article class="source-role pptx-role">
+                <div class="source-file-badge"><b>PPTX</b><span>03</span></div>
+                <div><h4>지난주 운영보고 · 보고 순서와 시각 구성의 참고</h4><p>팀이 익숙한 KPI 순서, 강조 방식, 보고의 흐름을 참고합니다. 이번 주 Excel과 숫자가 다르면 PPT의 지난 수치를 사용하지 않습니다.</p><a href="assets/m4-m5-office-project/00_sources/03_지난주_운영보고.pptx" download>지난주 보고 다운로드</a></div>
+              </article>
+              <article class="source-role pdf-role">
+                <div class="source-file-badge"><b>PDF</b><span>04</span></div>
+                <div><h4>운영기준 · 제한과 승인 규칙의 정본</h4><p>개인정보 비공개, 일정 변경 승인, 보고서 표기 방식처럼 결과가 지켜야 할 경계를 확인합니다.</p><a href="assets/m4-m5-office-project/00_sources/04_운영기준.pdf" download>운영기준 다운로드</a></div>
+              </article>
+            </div>
+
+            <div class="source-priority-rule">
+              <span>충돌할 때는 정보 종류별 정본을 선택</span>
+              <p><strong>수치·현재 일정 → 최신 XLSX</strong><i>·</i><strong>결정·담당자 → DOCX</strong><i>·</i><strong>운영 제한 → PDF</strong><i>·</i><strong>정보 순서·분위기 → PPTX</strong></p>
+            </div>
+
+            <div class="recovery-grid" aria-label="파일 읽기와 M5 재합류 안전망">
+              <article class="recovery-card"><strong>사무파일을 읽지 못할 때</strong><ul><li>먼저 읽기 실패 파일과 이유를 기록합니다.</li><li><a href="assets/m4-m5-office-project/00_sources/읽기대체자료/README.md" download>읽기 대체자료 안내</a>에서 대응되는 CSV·Markdown만 사용합니다.</li><li>원본과 대체자료명을 출처에 함께 남깁니다.</li></ul></article>
+              <article class="recovery-card"><strong>M4 또는 M5-A에서 막혔을 때</strong><ul><li><a href="assets/m4-m5-office-project/90_samples/M5_재합류_체크포인트.md" download>M5 재합류 체크포인트</a>를 내려받습니다.</li><li>제공된 지침·지도·기록 예시를 실제 환경과 대조합니다.</li><li>핵심값을 확인한 뒤 M5-B부터 이어갑니다.</li></ul></article>
+            </div>
+          </section>
+
+          <section class="practice-stage" id="m5-lab-a" aria-labelledby="m5-lab-a-title">
+            <header class="practice-stage-head">
+              <div class="practice-stage-number"><span>PRACTICE</span><strong>05-A</strong></div>
+              <div><p>READ → COMPARE → MAP</p><h3 id="m5-lab-a-title">보고서보다 먼저 FILE_MAP.md를 만듭니다</h3><span>읽은 파일, 역할, 우선할 정보, 충돌과 누락을 한 장의 근거 지도로 정리합니다.</span></div>
+            </header>
+            <div class="practice-stage-body">
+              <div class="prompt-shell prompt-shell-major">
+                <div class="prompt-top"><span>05-A · 파일 역할 지도 프롬프트</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+                <pre><code># 목표
+네 원본의 역할·우선순위·충돌을 먼저 정리하고 아직 보고서는 만들지 마.
+
+# 입력
+`AGENTS.md`, `PROJECT_MAP.md`, `00_sources`의 DOCX·XLSX·PPTX·PDF. 읽지 못한 형식만 대응 대체자료를 사용해.
+
+# 산출물
+`10_working/FILE_MAP.md`에 파일 / 가져올 정보 / 우선순위 / 읽기 상태 / 읽은 범위 / 충돌·누락을 표로 작성해. 수치는 XLSX, 결정은 DOCX, 제한은 PDF를 우선하고 PPTX는 구성만 참고해.
+
+# 검증
+읽지 못한 파일과 사용한 대체자료를 숨기지 말고, 핵심 수치와 `[확인 필요]` 항목을 마지막에 요약해.</code></pre>
+              </div>
+
+              <div class="fact-check-strip" aria-label="샘플 파일에서 확인할 핵심 수치">
+                <article><span>확정 인원</span><strong>118명</strong><small>XLSX · Dashboard</small></article>
+                <article><span>출석</span><strong>104명</strong><small>XLSX · 반별 현황</small></article>
+                <article><span>설문 응답</span><strong>86명</strong><small>응답률 82.7%</small></article>
+                <article><span>평균 만족도</span><strong>4.42</strong><small>5점 만점</small></article>
+                <article><span>예산 집행</span><strong>69.2%</strong><small>12.46M / 18M</small></article>
+              </div>
+
+              <div class="result-proof">
+                <div><span>눈으로 확인할 결과</span><strong>10_working/FILE_MAP.md</strong></div>
+                <ul><li>네 파일이 빠짐없이 기록되어 있다.</li><li>지난주 PPT의 수치와 최신 Excel 수치를 구분했다.</li><li>근거 없는 장소·일정은 확정 문장으로 쓰지 않았다.</li><li>어느 시트·페이지·슬라이드를 읽었는지 남겼다.</li></ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="practice-stage" id="m5-lab-b" aria-labelledby="m5-lab-b-title">
+            <header class="practice-stage-head">
+              <div class="practice-stage-number"><span>PRACTICE</span><strong>05-B</strong></div>
+              <div><p>MAP → REPORT → TRACE</p><h3 id="m5-lab-b-title">근거 지도에서 한 페이지 주간 운영보고를 만듭니다</h3><span>숫자는 읽는 즉시 보이고, 결정과 다음 행동은 담당자가 움직일 수 있는 형태로 배치합니다.</span></div>
+            </header>
+            <div class="practice-stage-body">
+              <div class="report-anatomy" aria-label="주간 운영보고의 정보 순서">
+                <article><span>01</span><strong>이번 주 한 줄</strong><p>전체 상태와 가장 중요한 변화를 먼저</p></article>
+                <article><span>02</span><strong>핵심 지표</strong><p>인원·출석·설문·만족도·예산</p></article>
+                <article><span>03</span><strong>결정과 위험</strong><p>확정 사항과 확인이 필요한 사항 분리</p></article>
+                <article><span>04</span><strong>다음 행동</strong><p>할 일·담당·기한·근거 출처</p></article>
+              </div>
+
+              <div class="prompt-shell prompt-shell-major">
+                <div class="prompt-top"><span>05-B · 주간 운영보고 마스터 프롬프트</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+                <pre><code># 목표
+운영팀장이 이번 주 상태·위험·다음 행동을 한 화면에서 판단할 보고서를 만들어줘.
+
+# 입력
+`AGENTS.md`, `10_working/FILE_MAP.md`와 확인된 원본. 수치는 XLSX, 결정은 DOCX, 제한은 PDF를 따르고 PPTX는 정보 순서만 참고해.
+
+# 산출물
+- `20_outputs/weekly-operations-brief.html`: 한 줄 상태 → KPI → 반별 비교 → 결정·위험 → 할 일/담당/기한/상태
+- `20_outputs/SOURCE_NOTES.md`: 숫자·결정·기준의 파일명과 시트·페이지·슬라이드 위치
+
+# 검증
+근거 없는 내용과 개인정보를 넣지 말고 미확정 항목은 `[확인 필요]`로 구분해. 완성 후 HTML을 열어 핵심 수치, 링크, 390px 화면과 출처 기록을 확인해.</code></pre>
+              </div>
+
+              <div class="report-review-pair">
+                <article><span>보고서에서 확인</span><ul><li>118명·104명·82.7%·4.42·69.2%가 정확한가</li><li>결정과 미확정 항목이 시각적으로 구분되는가</li><li>다음 행동에 담당자와 기한이 있는가</li></ul></article>
+                <article><span>출처 노트에서 확인</span><ul><li>각 숫자가 어느 시트에서 왔는가</li><li>회의 결정이 어느 문단에서 왔는가</li><li>PDF의 제한 조건이 결과에 어떻게 반영되었는가</li></ul></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="concept-flow-section" aria-labelledby="m5-automation-title">
+            <header class="concept-flow-head">
+              <span>CONCEPT 02</span>
+              <h3 id="m5-automation-title">자동화는 사람이 판단할 일과 코드가 반복할 일을 나누는 것부터 시작합니다</h3>
+              <p>Python 문법을 외우는 것이 목표가 아닙니다. AI가 회의 메모와 기준 문서를 읽어 판단한 내용은 사람이 한 번 확인하고, Python은 확정된 값과 Excel 수치를 같은 형식의 HTML로 다시 배치합니다.</p>
+            </header>
+            <div class="automation-contract">
+              <article><span>INPUT</span><h4>무엇이 바뀌는가</h4><p>날짜를 붙여 보존한 최신 Excel과 사람이 확인한 <code>approved-actions.md</code></p></article>
+              <article><span>RUN</span><h4>어떻게 시작하는가</h4><p>한 줄 명령 또는 실행 파일</p></article>
+              <article><span>OUTPUT</span><h4>어디에 생기는가</h4><p><code>20_outputs</code>의 새 HTML과 출처 노트</p></article>
+              <article><span>ERROR</span><h4>무엇을 확인하는가</h4><p>누락 파일·읽기 실패·필수값 공백을 구체적으로 표시</p></article>
+            </div>
+            <p class="concept-conclusion"><strong>자동화할 수 있는 신호</strong> · 입력 위치와 구조가 일정하고, 계산·배치·파일 생성처럼 동일한 규칙을 반복한다. 승인 여부나 문장의 의미 판단은 자동으로 확정하지 않는다.</p>
+          </section>
+
+          <section class="practice-stage optional-extension-stage" id="m5-lab-c" aria-labelledby="m5-lab-c-title">
+            <header class="practice-stage-head">
+              <div class="practice-stage-number"><span>OPTIONAL</span><strong>05-C</strong></div>
+              <div><p>선택 확장 · ONE-OFF → REPEATABLE TOOL</p><h3 id="m5-lab-c-title">확정된 수치와 행동을 다음 주에도 같은 화면으로 바꿉니다</h3><span>M5의 핵심 실습은 05-B에서 완료됩니다. Python 실행 환경이 준비된 수강생만 반복 도구까지 확장합니다.</span></div>
+            </header>
+            <div class="practice-stage-body">
+              <div class="prompt-shell prompt-shell-major">
+                <div class="prompt-top"><span>선택 확장 · Python 반복 자동화</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+                <pre><code># 목표
+검증한 주간보고의 KPI와 다음 행동을 다음 주에도 다시 만드는 작은 Python 도구로 바꿔줘.
+
+# 입력
+명령에서 지정한 Excel 1개와 사람이 확인한 `10_working/approved-actions.md`만 사용해. 승인 전 내용은 자동 입력하지 말고, 열·셀 구조가 달라지면 추측하지 마.
+
+# 산출물
+`20_outputs/update_weekly_report.py`, `RUN_GUIDE.md`, 실행시각이 붙은 HTML과 출처 노트를 만들어. 기존 정상본은 덮어쓰지 마.
+
+# 검증
+먼저 `approved-actions.md`를 보여주고 내 확인을 기다려. 확인 후 샘플로 한 번 실행해 읽은 수치, 생성 경로, 오류를 보고하고 누락값은 `[확인 필요]`로 남겨.</code></pre>
+              </div>
+
+              <div class="repeat-next-week">
+                <span>NEXT WEEK</span>
+                <ol><li><b>01</b> 새 Excel을 날짜가 붙은 이름으로 추가</li><li><b>02</b>회의 결과를 읽고 approved-actions.md 확인</li><li><b>03</b>Excel 경로를 지정해 실행 후 새 HTML 검토</li><li><b>04</b> 정상본만 팀에 공유</li></ol>
+              </div>
+
+              <div class="folder-output-tree" aria-label="M5 실습 후 프로젝트 폴더 구조">
+                <div class="folder-tree-code"><pre><code>m4-m5-office-project/
+├─ AGENTS.md
+├─ PROJECT_MAP.md
+├─ WORKLOG.md
+├─ 00_sources/
+│  ├─ 01_운영회의_메모.docx
+│  ├─ 02_참가자_운영현황.xlsx
+│  ├─ 03_지난주_운영보고.pptx
+│  ├─ 04_운영기준.pdf
+│  └─ 2026-08-16_참가자_운영현황.xlsx  ← 다음 주 새 입력 예시
+├─ 10_working/
+│  ├─ FILE_MAP.md
+│  └─ approved-actions.md
+└─ 20_outputs/
+   ├─ weekly-operations-brief.html
+   ├─ SOURCE_NOTES.md
+   ├─ update_weekly_report.py
+   └─ RUN_GUIDE.md</code></pre></div>
+                <p><strong>이제 산출물은 네 개지만 하나의 업무 흐름입니다.</strong> 보고서, 근거, 반복 실행 도구, 사용 설명서가 함께 있어야 다른 사람도 결과를 확인하고 다시 실행할 수 있습니다.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="module-exit-bridge" aria-label="M6로 이어지는 질문">
+            <span>NEXT · FROM WORKFLOW TO PERSONAL SERVICE</span>
+            <h3>폴더·입력·규칙·결과를 나눈 방법을, 나를 소개하는 페이지에도 적용합니다</h3>
+            <p>M6에서는 업무 보고 프로젝트를 닫고 M2의 개인 원소스로 돌아갑니다. 개인 자료가 준비되지 않았다면 가상 복귀 자료를 선택할 수 있습니다. 앞에서 익힌 작업공간과 요구사항 설계 원리를 사용해 필요한 기능만 가진 프로필 페이지를 만듭니다.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- M6 -->
+      <section class="module" id="m6">
+        <div class="content-wrap">
+          <header class="module-head">
+            <div class="module-number">M6</div>
+            <div>
+              <span class="module-phase">PHASE 04 · 서비스로 확장</span>
+              <p class="module-kicker">Personal Service</p>
+              <h2 class="module-title">내 원소스를, 다른 사람이 찾아볼 수 있는 페이지로</h2>
+              <div class="module-meta"><span class="tag">PROJECT_BRIEF</span><span class="tag">프론트엔드</span><span class="tag">백엔드 판단</span><span class="tag">반응형 웹</span><span class="tag output">portfolio/index.html</span></div>
+            </div>
+          </header>
+
+          <p class="module-bridge"><strong>M5의 교육 운영 샘플 프로젝트는 여기서 닫습니다.</strong> 이제 다시 M2의 개인 원소스로 돌아옵니다. M2를 마치지 못했거나 개인 자료 공개가 부담되면 제공된 가상 <code>career-source.md</code>로 같은 제작·검증 흐름을 먼저 완주할 수 있습니다.</p>
+
+          <article class="module-case-intro concept-block">
+            <div class="case-copy">
+              <span class="section-label">REAL SCENE · 링크 하나로 소개해야 할 때</span>
+              <h3>파일을 보내는 소개에서, 직접 열어보는 소개로</h3>
+              <p>이력서 파일은 내용을 꼼꼼히 읽어야 강점이 보입니다. 반면 프로필 페이지는 이름, 한 줄 소개, 대표 경험, 연락 방법을 한 흐름으로 보여줄 수 있습니다. 목표는 거대한 서비스를 만드는 것이 아니라 <strong>내 원소스를 훼손하지 않고 필요한 사람에게 빠르게 전달하는 것</strong>입니다.</p>
+            </div>
+            <blockquote>“처음 보는 사람이 첫 화면에서 나를 한 문장으로 이해하고, 대표 프로젝트를 확인한 뒤 연락할 수 있는가?”</blockquote>
+          </article>
+
+          <figure class="module-visual-stage concept-block service-decision-visual">
+            <img src="assets/m6-service-decision-v3.png" alt="프로필 원소스가 화면을 만드는 프론트엔드와 공유 주소를 만드는 배포로 이어지고, 로그인이나 저장이 필요한 경우에만 백엔드 경로로 갈라지는 서비스 결정 흐름" loading="lazy" decoding="async" data-fallback>
+            <figcaption><strong>기능을 먼저 늘리지 않습니다.</strong><span>정보를 보여주고 링크를 연결하는 페이지라면 프론트엔드와 배포만으로 충분합니다. 로그인·저장·사용자별 데이터가 생길 때 백엔드를 검토합니다.</span></figcaption>
+          </figure>
+
+          <div class="vertical-concepts concept-block" aria-label="프론트엔드, 백엔드, 배포 개념">
+            <article class="vertical-concept is-primary">
+              <div class="concept-marker"><span>01</span><b>FRONT</b></div>
+              <div class="concept-body">
+                <h3>프론트엔드 · 방문자가 보고 누르는 화면</h3>
+                <p>HTML은 이름·소개·프로젝트 같은 내용과 구조를 만들고, CSS는 색·간격·모바일 배치를 정합니다. 메뉴 이동, 프로젝트 링크, 연락 버튼처럼 브라우저 안에서 끝나는 동작도 여기에 포함됩니다.</p>
+                <p class="concept-example"><strong>이번에 만듭니다</strong> 첫 화면 · 소개 · 대표 경험 · 연락 링크 · 360px부터 데스크톱까지 이어지는 반응형 화면</p>
+              </div>
+            </article>
+            <article class="vertical-concept is-conditional">
+              <div class="concept-marker"><span>02</span><b>BACK</b></div>
+              <div class="concept-body">
+                <h3>백엔드 · 저장하고 구분하고 판단해야 할 때</h3>
+                <p>방문자가 로그인하거나, 문의 내용을 저장하거나, 사람마다 다른 정보를 보여주려면 화면 뒤의 처리와 데이터 저장소가 필요합니다. 단순 프로필에 먼저 넣으면 계정·데이터·운영 문제만 늘어납니다.</p>
+                <p class="concept-example"><strong>추가를 검토하는 신호</strong> 로그인 · 입력 내용 저장 · 관리자 수정 · 결제 · 여러 사용자가 함께 쓰는 데이터</p>
+              </div>
+            </article>
+            <article class="vertical-concept is-delivery">
+              <div class="concept-marker"><span>03</span><b>DEPLOY</b></div>
+              <div class="concept-body">
+                <h3>배포 · 내 컴퓨터의 파일을 공개 주소로 연결</h3>
+                <p>로컬에서 만든 HTML을 서버에 올려 다른 사람이 접속할 URL을 만드는 과정입니다. 배포는 제작의 끝이 아니라 실제 휴대전화와 다른 네트워크에서 확인하는 첫 공개 테스트입니다.</p>
+                <p class="concept-example"><strong>M7에서 확인합니다</strong> 공개 파일 범위 · GitHub 버전 · Vercel 주소 · 배포 후 링크와 모바일 화면</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="key-message concept-block">보여주기만 하면 <u>정적 프론트엔드</u>, 저장해야 할 때만 <u>백엔드</u>를 검토합니다.</div>
+
+          <section class="practice-stage m6-workspace-prep" aria-labelledby="m6-prep-title">
+            <div class="practice-stage-head">
+              <span>START · 작업공간 준비</span>
+              <h3 id="m6-prep-title">개인 원소스 또는 가상 복귀 자료로 새 포트폴리오 폴더를 시작합니다</h3>
+              <p>M4·M5의 교육 운영 프로젝트는 닫습니다. 개인 자료와 공통 업무 샘플을 같은 폴더에 섞지 않습니다.</p>
+            </div>
+            <div class="interaction-boundary" aria-label="M6 시작 자료 선택">
+              <article><span>개인 원소스 경로</span><h4>M2의 <code>career-source.md</code> 사용</h4><p>내가 확인한 경력·역할·대표 경험으로 실제 포트폴리오를 만듭니다. 공개 가능한 정보만 선별합니다.</p></article>
+              <article class="muted"><span>복귀용 가상 경로</span><h4>교육용 샘플로 먼저 완주</h4><p>M2 산출물이 없거나 개인 자료를 쓰기 어렵다면 <a href="assets/recovery/m6-sample-career-source.md" download>가상 career-source.md를 내려받아</a> 같은 순서로 진행합니다.</p></article>
+            </div>
+            <ol class="hands-on-sequence" aria-label="포트폴리오 작업공간 준비 순서">
+              <li><span>01</span><div><strong><code>portfolio-workspace</code> 폴더를 새로 만듭니다</strong><p>교육 운영 샘플과 개인 자료가 섞이지 않도록 독립된 폴더를 사용합니다.</p></div></li>
+              <li><span>02</span><div><strong><code>00_sources</code>, <code>10_working</code>, <code>portfolio</code> 폴더를 만듭니다</strong><p>입력 자료, 작업 문서, 공개 결과를 처음부터 분리합니다.</p></div></li>
+              <li><span>03</span><div><strong>선택한 <code>career-source.md</code>를 <code>00_sources</code>에 넣습니다</strong><p>개인 원소스 또는 가상 복귀 자료 중 하나만 사용합니다. M2에서 만든 프로필 이미지가 있다면 <code>profile-image.png</code>로 추가합니다.</p></div></li>
+              <li><span>04</span><div><strong>로컬 AI 에이전트에서 <code>portfolio-workspace</code>를 엽니다</strong><p>현재 작업 폴더가 맞는지 확인한 뒤 06-A 프롬프트를 실행합니다.</p></div></li>
+            </ol>
+          </section>
+
+          <section class="practice-stage concept-block" aria-labelledby="m6a-title">
+            <div class="practice-stage-head">
+              <span>06-A · 요구사항 만들기</span>
+              <h3 id="m6a-title">코딩 전에 여섯 가지를 답합니다</h3>
+              <p>정답을 길게 쓸 필요는 없습니다. 이 답이 페이지의 내용 순서와 기능 범위를 결정합니다.</p>
+            </div>
+            <ol class="question-stack">
+              <li><span>01</span><div><strong>누가 이 페이지를 봅니까?</strong><p>예: 채용 담당자, 협업 파트너, 잠재 고객</p></div></li>
+              <li><span>02</span><div><strong>첫 화면에서 가장 먼저 알아야 할 한 가지는 무엇입니까?</strong><p>예: “데이터로 콘텐츠 성과를 개선하는 퍼포먼스 마케터”</p></div></li>
+              <li><span>03</span><div><strong>신뢰를 만드는 대표 정보 세 가지는 무엇입니까?</strong><p>예: 역할, 대표 프로젝트, 수치로 확인되는 결과</p></div></li>
+              <li><span>04</span><div><strong>페이지를 본 사람이 다음에 무엇을 하길 원합니까?</strong><p>예: 이메일 보내기, 프로젝트 상세 보기, 이력서 내려받기</p></div></li>
+              <li><span>05</span><div><strong>휴대전화에서 반드시 먼저 보여야 할 내용은 무엇입니까?</strong><p>예: 이름, 한 줄 소개, 대표 성과, 연락 버튼</p></div></li>
+              <li><span>06</span><div><strong>이번 버전에서 만들지 않을 기능은 무엇입니까?</strong><p>예: 로그인, 문의 저장, 관리자 화면, 데이터베이스, 자동 수집</p></div></li>
+            </ol>
+
+            <div class="prompt-shell">
+              <div class="prompt-top"><span>여섯 답변 → 10_working/PROJECT_BRIEF.md</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+              <pre><code># 목표
+내 원소스와 여섯 답변을 포트폴리오 제작 요구사항으로 정리해줘.
+
+# 입력
+`00_sources/career-source.md`와 주요 방문자 / 첫 화면 메시지 / 신뢰 정보 3가지 / 기대 행동 / 모바일 우선 내용 / 만들지 않을 기능에 대한 내 답변.
+
+# 산출물
+`10_working/PROJECT_BRIEF.md`에 목적·독자, 정보 순서, 섹션별 원소스 근거, 링크·상호작용, 제외 기능을 적어.
+
+# 검증
+원소스에 없는 경력·수치·인물은 `[확인 필요]`로 남기고 360px·768px·1440px 확인 조건을 포함해.</code></pre>
+            </div>
+            <div class="output-proof"><span>산출물</span><strong>10_working/PROJECT_BRIEF.md</strong><p>페이지의 목적, 내용 순서, 기능 범위, 반응형 확인 조건이 한 문서에 정리됩니다.</p></div>
+          </section>
+
+          <section class="practice-stage concept-block" aria-labelledby="m6b-title">
+            <div class="practice-stage-head">
+              <span>06-B · 정적 포트폴리오 제작</span>
+              <h3 id="m6b-title">원소스는 작업공간에 남기고, 공개할 파일만 분리합니다</h3>
+              <p>개인 이력 원본을 웹 폴더에 함께 넣으면 배포할 때 그대로 공개될 수 있습니다. 입력 자료와 공개 결과물을 처음부터 다른 폴더에 둡니다.</p>
+            </div>
+
+            <div class="workspace-tree" aria-label="포트폴리오 작업 폴더 구조">
+              <div class="tree-caption">portfolio-workspace/</div>
+              <pre><code>├─ 00_sources/                 ← 공개하지 않는 입력 자료
+│  ├─ career-source.md          ← 개인 또는 가상 복귀 자료
+│  └─ profile-image.png         ← M2에서 만들었다면 선택
+├─ 10_working/
+│  └─ PROJECT_BRIEF.md
+└─ portfolio/                  ← 배포할 공개 폴더
+   ├─ index.html
+   ├─ styles.css
+   ├─ assets/
+   │  └─ profile-image.png
+   └─ README.md</code></pre>
+            </div>
+
+            <div class="prompt-shell">
+              <div class="prompt-top"><span>제작 실행 프롬프트</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+              <pre><code># 목표
+브리프 순서대로 수정 가능한 정적 프로필 사이트를 만들어줘.
+
+# 입력
+`00_sources/career-source.md`, `10_working/PROJECT_BRIEF.md`, 선택 이미지. 개인 사실은 career-source만 기준으로 해.
+
+# 산출물
+`portfolio/index.html`, `styles.css`, 필요한 공개 이미지만 둔 `assets/`, 실행 안내 `README.md`. 흐름은 이름·한 줄 소개 → 강점 → 상황·행동·결과가 있는 대표 경험 → 연락으로 구성해.
+
+# 검증
+로그인·저장·관리 기능과 원본 자료는 공개 폴더에 넣지 마. 실제 페이지를 열어 링크, 이미지 경로와 360px·768px·1440px 가로 스크롤을 확인하고 남은 `[확인 필요]`를 보고해.</code></pre>
+            </div>
+
+            <div class="interaction-boundary">
+              <article><span>넣습니다</span><h4>목적이 보이는 상호작용</h4><p>섹션 메뉴 · 프로젝트 원문 링크 · 이메일 링크 · 키보드 포커스 · 모바일 메뉴가 필요할 때만</p></article>
+              <article class="muted"><span>지금은 넣지 않습니다</span><h4>운영 부담을 만드는 기능</h4><p>로그인 · 저장형 문의폼 · 관리자 화면 · 데이터베이스 · 목적 없는 슬라이더와 과한 애니메이션</p></article>
+            </div>
+
+            <div class="output-proof"><span>산출물</span><strong>portfolio/</strong><p><code>index.html</code>, <code>styles.css</code>, 필요한 이미지만 담긴 <code>assets/</code>가 로컬 브라우저에서 열립니다.</p></div>
+          </section>
+
+          <aside class="module-handoff concept-block">
+            <span>NEXT · M7</span>
+            <p>페이지가 보인다고 완성된 것은 아닙니다. 다음 모듈에서 원소스와 사실이 맞는지, 링크가 실제로 열리는지, 작은 화면에서 읽히는지, 공개하면 안 되는 파일이 빠졌는지를 증거로 확인합니다.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- M7 -->
+      <section class="module" id="m7">
+        <div class="content-wrap">
+          <header class="module-head">
+            <div class="module-number">M7</div>
+            <div>
+              <span class="module-phase">PHASE 04 · 검증하고 공유</span>
+              <p class="module-kicker">QA &amp; Delivery</p>
+              <h2 class="module-title">내 컴퓨터에서 열린 페이지를, 믿고 공유할 결과로</h2>
+              <div class="module-meta"><span class="tag">사실</span><span class="tag">기능</span><span class="tag">화면</span><span class="tag warning">공개 범위</span><span class="tag">버전</span><span class="tag output">QA_REPORT.md + URL 또는 ZIP</span></div>
+            </div>
+          </header>
+
+          <p class="module-bridge"><strong>M6에서 목적과 범위를 정해 포트폴리오 페이지를 만들었습니다.</strong> 이제 “잘 만들어진 것 같다”는 감상 대신 네 가지 게이트를 하나씩 통과시킵니다. 각 확인 결과를 기록하면 AI에게 수정 범위를 정확히 전달하고, 다른 사람도 같은 조건에서 다시 확인할 수 있습니다.</p>
+
+          <div class="recovery-grid" aria-label="M7 재합류 방법">
+            <article class="recovery-card"><strong>M6 포트폴리오가 있으면</strong><ul><li>현재 <code>portfolio-workspace</code>를 그대로 엽니다.</li><li><code>career-source.md</code>, <code>PROJECT_BRIEF.md</code>, <code>portfolio/</code>가 있는지 확인합니다.</li><li>아래 07-A 통합 QA부터 진행합니다.</li></ul></article>
+            <article class="recovery-card"><strong>M6에서 결과를 만들지 못했으면</strong><ul><li><a href="assets/recovery/M6_M7_재합류_샘플.zip" download>M6-M7 재합류 샘플 ZIP</a>을 풀고 그 폴더만 엽니다.</li><li><code>START_HERE.md</code>를 읽고 검증 전 샘플임을 확인합니다.</li><li>바로 배포하지 말고 07-A부터 문제를 찾아 수정·재검증합니다.</li></ul></article>
+          </div>
+
+          <article class="module-case-intro concept-block">
+            <div class="case-copy">
+              <span class="section-label">REAL SCENE · 내 화면에서는 멀쩡했는데</span>
+              <h3>공유한 뒤 발견되는 문제는 대부분 확인하지 않은 조건에 있습니다</h3>
+              <p>소개 문장의 수치가 원소스와 다르거나, 연락 버튼이 빈 주소를 열거나, 휴대전화에서 카드가 잘리거나, 공개 저장소에 원본 이력서가 들어갈 수 있습니다. 품질 검증은 코드를 더 만드는 일이 아니라 <strong>예상한 결과와 실제 결과를 같은 조건에서 대조하는 일</strong>입니다.</p>
+            </div>
+            <blockquote>“무엇을, 어떤 조건에서, 무엇과 비교했고, 실제 결과가 어땠는가?”</blockquote>
+          </article>
+
+          <figure class="module-visual-stage concept-block qa-deploy-visual">
+            <img src="assets/m7-qa-deploy-journey-v3.png" alt="로컬 프로필 페이지가 사실, 기능, 반응형 화면, 공개 범위의 네 검증 게이트를 차례로 통과한 뒤 버전과 공개 URL로 이어지는 흐름" loading="lazy" decoding="async" data-fallback>
+            <figcaption><strong>네 게이트는 한꺼번에 보지 않습니다.</strong><span>사실 → 기능 → 화면 → 공개 범위를 순서대로 확인하고, 실패한 게이트만 수정한 뒤 같은 조건으로 다시 검사합니다.</span></figcaption>
+          </figure>
+
+          <aside class="source-note concept-block"><strong>핵심과 선택 확장.</strong> 수강생 모두가 수행할 핵심 실습은 <strong>07-A 통합 QA → 07-B 최소 수정 → 07-C 배포 준비</strong>입니다. 아래 네 게이트의 개별 프롬프트는 한 항목을 더 깊게 연습하거나 통합 QA가 막힐 때 사용하는 선택 확장입니다.</aside>
+
+          <section class="qa-gate-lesson concept-block" aria-labelledby="gate-fact-title">
+            <div class="gate-lesson-index"><span>GATE</span><strong>01</strong></div>
+            <div class="gate-lesson-content">
+              <span class="section-label">FACT · 사실 게이트</span>
+              <h3 id="gate-fact-title">페이지의 모든 단정은 원소스로 돌아갈 수 있어야 합니다</h3>
+              <p>이름, 직무, 날짜, 수치, 프로젝트 결과를 <code>career-source.md</code>와 한 항목씩 대조합니다. 문장이 더 멋져졌더라도 근거가 없으면 통과가 아닙니다. 확인할 수 없는 항목은 숨기거나 <code>[확인 필요]</code>로 남깁니다.</p>
+              <div class="gate-example"><b>직접 확인</b><span>페이지의 주장</span><i>→</i><span>원소스 위치</span><i>→</i><span>일치 / 불일치 / 근거 없음</span></div>
+              <div class="prompt-shell compact">
+                <div class="prompt-top"><span>선택 확장 · 사실 대조 요청</span><button class="copy-button" type="button">복사</button></div>
+                <pre><code>`portfolio/index.html`의 이름·직무·날짜·수치·성과 문장을 `00_sources/career-source.md`와 대조해줘. 아직 수정하지 말고, 페이지 문장 / 원소스 근거 / 판정 / 필요한 조치를 표로 작성해 `QA_REPORT.md`의 “01 사실”에 기록해.</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="qa-gate-lesson concept-block" aria-labelledby="gate-function-title">
+            <div class="gate-lesson-index"><span>GATE</span><strong>02</strong></div>
+            <div class="gate-lesson-content">
+              <span class="section-label">FUNCTION · 기능 게이트</span>
+              <h3 id="gate-function-title">버튼 모양이 아니라, 클릭한 뒤 도착한 곳을 봅니다</h3>
+              <p>메뉴, 프로젝트 링크, 이메일 링크를 직접 클릭하고 이미지 경로와 새로고침 결과를 확인합니다. “링크가 있다”가 아니라 <strong>어떤 주소로 이동했고 오류가 없었는지</strong>를 남겨야 합니다.</p>
+              <div class="gate-example"><b>직접 확인</b><span>대상</span><i>→</i><span>기대 동작</span><i>→</i><span>실제 동작과 오류</span></div>
+              <div class="prompt-shell compact">
+                <div class="prompt-top"><span>선택 확장 · 기능 점검 요청</span><button class="copy-button" type="button">복사</button></div>
+                <pre><code>`portfolio/index.html`을 로컬 브라우저에서 열어 메뉴, 프로젝트 링크, 이메일 링크, 이미지 경로를 실제로 확인해줘. 대상 / 기대 동작 / 실제 결과 / 통과 여부를 `QA_REPORT.md`의 “02 기능”에 기록하고, 실패한 항목의 화면 또는 오류 메시지를 근거로 남겨.</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="qa-gate-lesson concept-block" aria-labelledby="gate-screen-title">
+            <div class="gate-lesson-index"><span>GATE</span><strong>03</strong></div>
+            <div class="gate-lesson-content">
+              <span class="section-label">SCREEN · 화면 게이트</span>
+              <h3 id="gate-screen-title">360px, 768px, 1440px은 같은 페이지의 서로 다른 실제 환경입니다</h3>
+              <p>휴대전화에서는 가로 스크롤과 버튼 겹침을, 태블릿에서는 어색한 빈 공간을, 데스크톱에서는 지나치게 긴 문장 폭을 봅니다. 핵심 내용이 이미지 없이도 읽히는지, 키보드로 링크에 이동할 수 있는지도 함께 확인합니다. AI가 브라우저나 화면 캡처 도구를 사용할 수 없다면 자동 확인을 가장하지 않고, 수강생이 직접 세 화면을 열어 결과를 기록합니다.</p>
+              <div class="viewport-ruler" aria-label="확인할 화면 폭"><span><b>360</b>휴대전화</span><span><b>768</b>태블릿</span><span><b>1440</b>데스크톱</span></div>
+              <div class="prompt-shell compact">
+                <div class="prompt-top"><span>선택 확장 · 반응형 점검 요청</span><button class="copy-button" type="button">복사</button></div>
+                <pre><code>`portfolio/index.html`을 360px·768px·1440px 너비에서 확인해줘. 각 화면에서 가로 스크롤, 글자·카드 겹침, 잘린 이미지, 지나치게 긴 문장 폭, 키보드 포커스를 점검하고 증거와 판정을 `QA_REPORT.md`의 “03 화면”에 기록해. 브라우저나 화면 캡처 도구를 사용할 수 없다면 확인했다고 쓰지 말고 `수동 확인 필요`로 남겨.</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="qa-gate-lesson concept-block" aria-labelledby="gate-public-title">
+            <div class="gate-lesson-index"><span>GATE</span><strong>04</strong></div>
+            <div class="gate-lesson-content">
+              <span class="section-label">PUBLIC · 공개 범위 게이트</span>
+              <h3 id="gate-public-title">배포 폴더에 들어간 파일은 공개될 수 있다고 가정합니다</h3>
+              <p><code>portfolio/</code> 안에 원본 이력서, 사내 문서, 개인 메모, 로컬 경로, 비밀번호, API 키가 없는지 파일 목록과 내용을 함께 확인합니다. 공개해도 되는 연락 정보인지도 스스로 결정합니다. 이 단계에서는 에이전트가 임의로 지우지 않고 의심 항목을 먼저 보고하게 합니다.</p>
+              <div class="public-scope-line"><span class="safe">공개 폴더</span><b>index.html · styles.css · 필요한 이미지 · README</b><span class="blocked">제외</span><b>원본 이력서 · 작업 메모 · 비밀값 · 사내 경로</b></div>
+              <div class="prompt-shell compact">
+                <div class="prompt-top"><span>선택 확장 · 공개 범위 점검 요청</span><button class="copy-button" type="button">복사</button></div>
+                <pre><code>`portfolio/`의 파일 목록과 내용을 점검해줘. 원본 이력서, 사내 정보, 불필요한 개인정보, 로컬 절대경로, 비밀번호, 토큰, API 키처럼 공개하면 안 될 가능성이 있는 항목을 찾아 `QA_REPORT.md`의 “04 공개 범위”에 기록해. 아직 삭제하거나 가리지 말고 파일·위치·판단 이유를 먼저 보고해.</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <div class="key-message concept-block">통과는 “문제없음”이라는 말이 아니라 <u>조건·실제 결과·근거</u>가 남았다는 뜻입니다.</div>
+
+          <section class="practice-stage concept-block" aria-labelledby="m7a-title">
+            <div class="practice-stage-head">
+              <span>07-A · QA_REPORT 만들기</span>
+              <h3 id="m7a-title">네 번의 확인을 하나의 재검증 문서로 묶습니다</h3>
+              <p>통과하지 못한 항목은 없애지 않습니다. 누가 다시 열어도 같은 조건으로 확인할 수 있도록 실패 근거와 다음 조치를 함께 남깁니다.</p>
+            </div>
+            <div class="qa-report-preview">
+              <div><span>01</span><strong>사실</strong><p>주장 · 원소스 근거 · 판정</p></div>
+              <div><span>02</span><strong>기능</strong><p>대상 · 기대 · 실제 결과</p></div>
+              <div><span>03</span><strong>화면</strong><p>너비 · 증상 · 증거</p></div>
+              <div><span>04</span><strong>공개</strong><p>파일 · 위치 · 조치</p></div>
+            </div>
+            <div class="prompt-shell">
+              <div class="prompt-top"><span>통합 QA 프롬프트</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+              <pre><code># 목표
+포트폴리오를 사실·기능·화면·공개 범위의 네 게이트로 검증해줘.
+
+# 입력
+`00_sources/career-source.md`, `10_working/PROJECT_BRIEF.md`, `portfolio/`와 실제 브라우저 결과.
+
+# 산출물
+루트의 `QA_REPORT.md`에 조건 / 기대 / 실제 / 증거 / 판정 / 다음 조치를 기록해.
+
+# 검증
+직접 열거나 실행하지 못한 항목은 통과시키지 말고 `미검증` 또는 `수동 확인 필요`로 남겨. 마지막에 배포 차단 문제를 따로 요약해.</code></pre>
+            </div>
+            <div class="output-proof"><span>산출물</span><strong>QA_REPORT.md</strong><p>사실·기능·화면·공개 범위의 검사 조건과 증거, 수정 후 재검증 결과가 남습니다.</p></div>
+          </section>
+
+          <section class="practice-stage concept-block" aria-labelledby="m7b-title">
+            <div class="practice-stage-head">
+              <span>07-B · 최소 범위 수정</span>
+              <h3 id="m7b-title">문제를 다시 설명하지 말고, 증거와 보존 범위를 줍니다</h3>
+              <p>“모바일이 이상해”라고 요청하면 전체 디자인을 바꿀 수 있습니다. 증상, 근거, 유지할 것, 재검증 조건을 함께 주면 실패한 게이트만 고칠 수 있습니다.</p>
+            </div>
+            <div class="fix-request-flow" aria-label="오류 수정 요청 구조">
+              <span><b>증상</b>무엇이 잘못됐나</span><i>→</i><span><b>근거</b>어디서 확인했나</span><i>→</i><span><b>보존</b>무엇을 바꾸지 않나</span><i>→</i><span><b>재검증</b>어떻게 통과를 확인하나</span>
+            </div>
+            <div class="prompt-shell">
+              <div class="prompt-top"><span>증상 → 근거 → 보존 → 재검증</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+              <pre><code># 목표
+`QA_REPORT.md`의 실패 항목만 최소 범위로 수정해줘.
+
+# 입력
+증상: 360px에서 프로젝트 카드로 가로 스크롤 발생 / 근거: 03 화면 게이트 / 파일: `portfolio/index.html`, `styles.css`.
+
+# 산출물
+원인을 설명하고 관련 HTML·CSS만 수정해. 경력 문장·수치·색상·글꼴과 정상인 768px·1440px 배치는 유지해.
+
+# 검증
+360px·768px·1440px을 다시 확인하고 변경 선택자와 전후 결과를 `QA_REPORT.md`에 추가해.</code></pre>
+            </div>
+          </section>
+
+          <section class="practice-stage concept-block" aria-labelledby="m7c-title">
+            <div class="practice-stage-head">
+              <span>07-C · 버전과 공개 주소</span>
+              <h3 id="m7c-title">통과한 상태를 남긴 뒤 GitHub와 Vercel로 공유합니다</h3>
+              <p>수정하기 전과 배포하기 전에 돌아갈 지점을 만듭니다. 공개 서비스 인증이나 기관 정책 때문에 배포가 막히면, 검증된 ZIP과 실행 안내서도 정상적인 대체 산출물입니다.</p>
+            </div>
+            <ol class="delivery-steps">
+              <li><span>01</span><div><h4>복구 지점 만들기</h4><p><code>portfolio/</code>, <code>10_working/PROJECT_BRIEF.md</code>, <code>QA_REPORT.md</code>를 <code>portfolio-v1-qa-passed.zip</code>으로 묶고 변경 내용을 <code>CHANGELOG.md</code>에 남깁니다.</p></div></li>
+              <li><span>02</span><div><h4>GitHub에 공개 파일만 버전으로 남기기</h4><p>공개할 새 저장소에는 <code>portfolio/</code> 안의 파일만 올립니다. 로컬의 <code>00_sources</code>, <code>10_working</code>, <code>QA_REPORT.md</code>, 백업 ZIP은 올리지 않습니다.</p></div></li>
+              <li><span>03</span><div><h4>Vercel에서 저장소 연결하고 배포하기</h4><p>GitHub 저장소를 가져와 정적 사이트로 배포합니다. 공개 저장소에 <code>portfolio/</code> 내부 파일만 올렸다면 루트 디렉터리는 기본값으로 둡니다.</p></div></li>
+              <li><span>04</span><div><h4>공개 URL에서 네 게이트 다시 확인하기</h4><p>로그아웃 상태 또는 다른 브라우저에서 URL을 열고 링크, 이미지, 모바일 화면, 공개 파일 범위를 다시 확인해 <code>QA_REPORT.md</code>에 배포 결과를 추가합니다.</p></div></li>
+            </ol>
+
+            <div class="prompt-shell">
+              <div class="prompt-top"><span>배포 전 정리 프롬프트</span><button class="copy-button" type="button">프롬프트 복사</button></div>
+              <pre><code># 목표
+QA를 통과한 포트폴리오를 복구 가능하고 공개 범위가 분명한 배포 후보로 정리해줘.
+
+# 입력
+`QA_REPORT.md`, `PROJECT_BRIEF.md`, `portfolio/`. 배포 차단 문제가 남아 있으면 중단해.
+
+# 산출물
+공개 파일 목록, 실행·수정 방법이 있는 README, CHANGELOG, `portfolio-v1-qa-passed.zip`, GitHub 공개 파일과 로컬 보관 파일의 구분표.
+
+# 검증
+원본·작업 메모·비밀값이 공개 목록에 없는지 다시 확인해. 외부 업로드와 공개 배포는 실행하지 말고 내 승인을 기다려.</code></pre>
+            </div>
+
+            <aside class="deployment-fallback">
+              <span>배포가 막혀도 실습은 실패가 아닙니다</span>
+              <h4>대체 산출물 · 검증된 ZIP + README</h4>
+              <p>로그인, 기관 네트워크, 저장소 공개 정책 때문에 GitHub나 Vercel을 사용할 수 없다면 <code>portfolio-v1-qa-passed.zip</code>과 <code>README.md</code>를 제출합니다. 다른 사람이 압축을 풀고 <code>index.html</code>을 열어 같은 결과를 확인할 수 있으면 됩니다.</p>
+            </aside>
+
+            <div class="output-proof"><span>최종 산출물</span><strong>QA_REPORT.md + 공개 URL 또는 portfolio-v1-qa-passed.zip</strong><p>무엇을 확인했고 어디까지 공개했는지 설명할 수 있는 상태로 프로젝트를 마칩니다.</p></div>
+          </section>
+
+          <p class="source-note concept-block">공유 절차 참고 · <a href="https://docs.github.com/en/get-started/start-your-journey/uploading-a-project-to-github" target="_blank" rel="noopener">GitHub에 로컬 프로젝트 올리기</a> · <a href="https://vercel.com/docs/git" target="_blank" rel="noopener">Git 저장소를 Vercel에 연결해 배포하기</a></p>
+
+          <aside class="course-finish concept-block">
+            <span>COURSE RESULT</span>
+            <h3>한 번의 대화가 아니라, 다시 실행하고 검증할 수 있는 내 작업 흐름</h3>
+            <p>원소스를 만들고 → 목적에 맞는 결과 형식을 고르고 → 작업공간에 규칙을 남기고 → 여러 파일을 반복 처리하고 → 필요한 만큼 서비스로 확장하고 → 증거를 남겨 공유했습니다.</p>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="content-wrap footer-grid">
+          <div><strong>AI와 대화하기에서, 내 일을 맡기는 에이전트 만들기까지</strong><p>성인 실무 교육과정 · 수강생 실습 교안</p></div>
+          <p>학습 원칙: 사실 → 범위 → 증거 → 복구</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="빠른 이동">
+    <a href="#cover" aria-label="맨 위로" title="맨 위로">↑</a>
+    <a href="#overview" aria-label="전체 과정" title="전체 과정">개요</a>
+  </nav>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
